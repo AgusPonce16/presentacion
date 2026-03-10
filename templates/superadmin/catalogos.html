@@ -1,0 +1,304 @@
+{% extends "base_superadmin.html" %}
+{% set active_page = "catalogos" %}
+
+{% block title %}Gestion de Catalogos - PILAY{% endblock %}
+
+{% block extra_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sa-catalogos.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h1 class="page-title">
+                            <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                            </svg>
+                            Gestión de Catálogos
+                        </h1>
+                        <p class="page-subtitle">Administre las combinaciones válidas de Lugar, Rubro, Sector e Item</p>
+                    </div>
+                </div>
+
+                <!-- ── Panel de ayuda ──────────────────────────────── -->
+                <div class="help-panel">
+                    <div class="help-panel-header" id="helpHeader" onclick="toggleHelp()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--plaza-color);flex-shrink:0;">
+                            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        <span class="help-panel-title">¿Cómo funciona esta pantalla?</span>
+                        <svg class="help-arrow" id="helpArrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="help-body" id="helpBody">
+                        <!-- Flujo en cascada -->
+                        <div>
+                            <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:0.75rem;">Flujo de selección (en cascada)</div>
+                            <div class="help-flow">
+                                <div class="help-flow-step">
+                                    <span class="help-flow-num">1°</span>
+                                    <span class="help-flow-name">Lugar</span>
+                                </div>
+                                <span class="help-flow-arrow">→</span>
+                                <div class="help-flow-step">
+                                    <span class="help-flow-num">2°</span>
+                                    <span class="help-flow-name">Rubro</span>
+                                </div>
+                                <span class="help-flow-arrow">→</span>
+                                <div class="help-flow-step">
+                                    <span class="help-flow-num">3°</span>
+                                    <span class="help-flow-name">Sector</span>
+                                </div>
+                                <span class="help-flow-arrow">→</span>
+                                <div class="help-flow-step">
+                                    <span class="help-flow-num">4°</span>
+                                    <span class="help-flow-name">Item</span>
+                                </div>
+                                <p class="help-flow-note">Primero seleccioná un <strong>Lugar</strong>. Eso filtra los <strong>Rubros</strong> disponibles. Al seleccionar un Rubro, aparecen los <strong>Sectores</strong>. Al elegir un Sector, se muestran los <strong>Items</strong>.</p>
+                            </div>
+                        </div>
+                        <!-- Leyenda de botones -->
+                        <div>
+                            <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:0.75rem;">Leyenda de botones</div>
+                            <div class="help-legend">
+                                <div class="help-legend-item">
+                                    <div class="help-dot add">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 4v16m8-8H4"/></svg>
+                                    </div>
+                                    <div class="help-legend-text">
+                                        <div class="help-legend-title">Nuevo</div>
+                                        <div class="help-legend-desc">Crea una entidad nueva y la agrega al catálogo actual.</div>
+                                    </div>
+                                </div>
+                                <div class="help-legend-item">
+                                    <div class="help-dot edit">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                    </div>
+                                    <div class="help-legend-text">
+                                        <div class="help-legend-title">Editar</div>
+                                        <div class="help-legend-desc">Renombra la entidad seleccionada (marcada con ✓).</div>
+                                    </div>
+                                </div>
+                                <div class="help-legend-item">
+                                    <div class="help-dot assoc">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                                    </div>
+                                    <div class="help-legend-text">
+                                        <div class="help-legend-title">Asociar</div>
+                                        <div class="help-legend-desc">Vincula una entidad ya existente sin duplicarla en el sistema.</div>
+                                    </div>
+                                </div>
+                                <div class="help-legend-item">
+                                    <div class="help-dot multi">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                                    </div>
+                                    <div class="help-legend-text">
+                                        <div class="help-legend-title">Múltiples</div>
+                                        <div class="help-legend-desc">Crea una entidad nueva y la asigna a varios padres a la vez.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="catalogos-container">
+                    <!-- LUGAR Column -->
+                    <div class="catalogo-column">
+                        <div class="catalogo-header">
+                            <div class="catalogo-title">LUGAR</div>
+                        </div>
+                        <div class="catalogo-list" id="lugarList">
+                            <div class="catalogo-empty">Cargando...</div>
+                        </div>
+                        <div class="input-section" id="lugarInput">
+                            <input type="text" class="input-field" id="lugarNombre" placeholder="Nombre del lugar">
+                            <div class="input-actions">
+                                <button class="input-btn save" onclick="saveLugar()">Guardar</button>
+                                <button class="input-btn cancel" onclick="cancelInput('lugar')">Cancelar</button>
+                            </div>
+                        </div>
+                        <div class="catalogo-actions">
+                            <div class="catalogo-btn-wrap">
+                                <button class="catalogo-btn add" onclick="showInput('lugar', 'add')" title="Crear un nuevo lugar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                </button>
+                                <span class="catalogo-btn-label">Nuevo</span>
+                            </div>
+                            <div class="catalogo-btn-wrap">
+                                <button class="catalogo-btn edit" id="editLugarBtn" onclick="showInput('lugar', 'edit')" disabled title="Renombrar el lugar seleccionado">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </button>
+                                <span class="catalogo-btn-label">Editar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RUBRO Column -->
+                <div class="catalogo-column">
+                    <div class="catalogo-header">
+                        <div class="catalogo-title">RUBRO</div>
+                    </div>
+                    <div class="catalogo-list" id="rubroList">
+                        <div class="catalogo-empty">Seleccione un lugar</div>
+                    </div>
+                    <div class="input-section" id="rubroInput">
+                        <input type="text" class="input-field" id="rubroNombre" placeholder="Nombre del rubro">
+                        <div class="input-actions">
+                            <button class="input-btn save" onclick="saveRubro()">Guardar</button>
+                            <button class="input-btn cancel" onclick="cancelInput('rubro')">Cancelar</button>
+                        </div>
+                    </div>
+                    <div class="catalogo-actions">
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn add" id="addRubroBtn" onclick="showInput('rubro', 'add')" disabled title="Crear un rubro nuevo para el lugar seleccionado">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Nuevo</span>
+                        </div>
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn associate" id="associateRubroBtn" onclick="showAssociateModal('rubro')" disabled title="Vincular un rubro ya existente a este lugar sin duplicarlo">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Asociar</span>
+                        </div>
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn edit" id="editRubroBtn" onclick="showInput('rubro', 'edit')" disabled title="Renombrar el rubro seleccionado">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Editar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTOR Column -->
+                <div class="catalogo-column">
+                    <div class="catalogo-header">
+                        <div class="catalogo-title">SECTOR</div>
+                    </div>
+                    <div class="catalogo-list" id="sectorList">
+                        <div class="catalogo-empty">Seleccione un rubro</div>
+                    </div>
+                    <div class="input-section" id="sectorInput">
+                        <input type="text" class="input-field" id="sectorNombre" placeholder="Nombre del sector">
+                        <div class="input-actions">
+                            <button class="input-btn save" onclick="saveSector()">Guardar</button>
+                            <button class="input-btn cancel" onclick="cancelInput('sector')">Cancelar</button>
+                        </div>
+                    </div>
+                    <div class="catalogo-actions">
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn add-multiple" id="addSectorMultipleBtn" onclick="showMultipleModal('sector')" disabled title="Crear un sector nuevo y asignarlo a múltiples rubros a la vez">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Múltiples</span>
+                        </div>
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn add" id="addSectorBtn" onclick="showInput('sector', 'add')" disabled title="Crear un sector nuevo para el rubro seleccionado">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Nuevo</span>
+                        </div>
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn associate" id="associateSectorBtn" onclick="showAssociateModal('sector')" disabled title="Vincular un sector ya existente a este rubro sin duplicarlo">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Asociar</span>
+                        </div>
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn edit" id="editSectorBtn" onclick="showInput('sector', 'edit')" disabled title="Renombrar el sector seleccionado">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Editar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM Column -->
+                <div class="catalogo-column">
+                    <div class="catalogo-header">
+                        <div class="catalogo-title">ITEM</div>
+                    </div>
+                    <div class="catalogo-list" id="itemList">
+                        <div class="catalogo-empty">Seleccione un sector</div>
+                    </div>
+                    <div class="input-section" id="itemInput">
+                        <input type="text" class="input-field" id="itemNombre" placeholder="Nombre del item">
+                        <div class="input-actions">
+                            <button class="input-btn save" onclick="saveItem()">Guardar</button>
+                            <button class="input-btn cancel" onclick="cancelInput('item')">Cancelar</button>
+                        </div>
+                    </div>
+                    <div class="catalogo-actions">
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn add-multiple" id="addItemMultipleBtn" onclick="showMultipleModal('item')" disabled title="Crear un item nuevo y asignarlo a múltiples sectores a la vez">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Múltiples</span>
+                        </div>
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn add" id="addItemBtn" onclick="showInput('item', 'add')" disabled title="Crear un item nuevo para el sector seleccionado">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Nuevo</span>
+                        </div>
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn associate" id="associateItemBtn" onclick="showAssociateModal('item')" disabled title="Vincular un item ya existente a este sector sin duplicarlo">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Asociar</span>
+                        </div>
+                        <div class="catalogo-btn-wrap">
+                            <button class="catalogo-btn edit" id="editItemBtn" onclick="showInput('item', 'edit')" disabled title="Renombrar el item seleccionado">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            </button>
+                            <span class="catalogo-btn-label">Editar</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+{% endblock %}
+
+{% block modals %}
+</div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal para selección múltiple o asociación -->
+    <div class="selection-modal" id="selectionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Seleccionar</h3>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeModal()">Cancelar</button>
+                <button class="modal-btn primary" onclick="confirmSelection()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para input de nombre (agregar a múltiples) -->
+    <div class="selection-modal" id="nameInputModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="nameModalTitle">Ingresar Nombre</h3>
+            </div>
+            <div class="modal-body" style="padding: 2rem;">
+                <label for="nameInput" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Nombre:</label>
+                <input type="text" id="nameInput" class="input-field" placeholder="Ingrese el nombre..." style="width: 100%;">
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeNameModal()">Cancelar</button>
+                <button class="modal-btn primary" onclick="confirmName()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/pages/sa-catalogos.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/superadmin.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="app-layout">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-logo">
+                <img src="{{ url_for('static', filename='img/LOGO2.png') }}" alt="PILAY" class="logo-img">
+                <span class="logo-text">SISTEMA POST ENTREGA</span>
+            </div>
+
+            <nav class="header-nav">
+                <div class="nav-dropdown">
+                    <button class="nav-btn {{ 'active' if active_page in ['lista-reclamos', 'papelera', 'detalle-reclamo'] else '' }}">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                        Reclamos
+                        <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('views.superadmin_page', page='lista-reclamos') }}" class="dropdown-item {{ 'active' if active_page == 'lista-reclamos' else '' }}">Lista</a>
+                        <a href="{{ url_for('views.superadmin_page', page='papelera') }}" class="dropdown-item {{ 'active' if active_page == 'papelera' else '' }}">Papelera</a>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('views.superadmin_page', page='usuarios') }}" class="nav-btn {{ 'active' if active_page == 'usuarios' else '' }}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                    </svg>
+                    Usuarios
+                </a>
+                <a href="{{ url_for('views.superadmin_page', page='edificios') }}" class="nav-btn {{ 'active' if active_page == 'edificios' else '' }}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    Edificios
+                </a>
+                <a href="{{ url_for('views.superadmin_page', page='grupos') }}" class="nav-btn {{ 'active' if active_page == 'grupos' else '' }}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    Grupos
+                </a>
+                <a href="{{ url_for('views.superadmin_page', page='relevamiento') }}" class="nav-btn {{ 'active' if active_page == 'relevamiento' else '' }}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                        <path d="M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        <path d="M9 12h6M9 16h4"/>
+                    </svg>
+                    Relevamiento
+                </a>
+                <a href="{{ url_for('views.superadmin_page', page='catalogos') }}" class="nav-btn {{ 'active' if active_page == 'catalogos' else '' }}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                    </svg>
+                    Catálogos
+                </a>
+                <a href="{{ url_for('views.superadmin_page', page='estadisticas') }}" class="nav-btn {{ 'active' if active_page == 'estadisticas' else '' }}">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 20V10M12 20V4M6 20v-6"/>
+                    </svg>
+                    Estadísticas
+                </a>
+            </nav>
+
+            <div class="header-user">
+                <div class="nav-dropdown">
+                    <button class="user-btn">
+                        <div class="user-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <span class="user-name"></span>
+                        <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a href="#" class="dropdown-item text-danger" id="btnLogout" onclick="cerrarSesion(); return false;">Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; PILAY <span class="footer-year"></span>.</p>
+        </div>
+    </footer>
+    <script>document.querySelectorAll('.footer-year').forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+</div>
+
+{% block modals %}{% endblock %}
+
+<!-- Chatbot Widget -->
+<button id="chatbotFab" class="chatbot-fab" title="Ayuda del sistema">?</button>
+<div id="chatbotPanel" class="chatbot-panel">
+    <div class="chatbot-header">
+        <span>Asistente PILAY</span>
+        <button id="chatbotClose" title="Cerrar">&#10005;</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+        <div class="chatbot-bubble assistant">Hola, soy el asistente de PILAY. ¿En qué te puedo ayudar? Podes preguntarme sobre filtros, estadísticas, catálogos LRSI, edificios, grupos, usuarios o cualquier sección del panel.</div>
+    </div>
+    <div class="chatbot-input-row">
+        <input id="chatbotInput" type="text" placeholder="Ej: ¿Cómo agrego un nuevo item al catálogo?">
+        <button id="chatbotSend" title="Enviar">&#10148;</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% block cdn_scripts %}{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/superadmin.js') }}"></script>
+{% block page_scripts %}{% endblock %}
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}

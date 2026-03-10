@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --primary: {{ theme.primary }};
+        --primary-light: {{ theme.primary_light }};
+        --primary-dark: {{ theme.primary_dark }};
+        --accent: {{ theme.accent }};
+        --background: {{ theme.background }};
+    }
+    body {
+        background: #ffffff;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+{% block auth_body %}{% endblock %}
+{% endblock %}

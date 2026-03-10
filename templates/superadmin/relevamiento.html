@@ -1,0 +1,253 @@
+{% extends "base_superadmin.html" %}
+{% set active_page = "relevamiento" %}
+
+{% block title %}Relevamiento de Inmueble - PILAY{% endblock %}
+
+{% block extra_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sa-relevamiento.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ══════════════════════════════════════════════════════════
+     PANTALLA 1 — UPLOAD
+══════════════════════════════════════════════════════════ -->
+<div id="screenUpload" class="rel-screen rel-screen-active">
+    <div class="up-hero">
+        <div class="up-icon-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <path d="M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                <path d="M9 12h6M9 16h4"/>
+            </svg>
+        </div>
+        <h1 class="up-title">Relevamiento de Inmueble</h1>
+        <p class="up-subtitle">Subí el checklist Excel para marcar los problemas encontrados</p>
+    </div>
+
+    <div class="up-card">
+        <div class="up-dropzone" id="upDropzone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48" class="drop-file-icon">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+            <p class="drop-text">Arrastrá el Excel acá</p>
+            <p class="drop-or">o</p>
+            <label class="drop-select-btn">
+                <input type="file" id="inputFile" accept=".xlsx,.xls" style="display:none">
+                Seleccionar archivo
+            </label>
+        </div>
+
+        <div class="up-file-selected" id="upFileSelected" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span id="upFileName">archivo.xlsx</span>
+            <button class="up-file-clear" id="upFileClear">✕</button>
+        </div>
+
+        <div class="up-error" id="upError" style="display:none"></div>
+
+        <button id="btnVerChecklist" class="up-btn-start" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <polyline points="9 18 15 12 9 6"/>
+            </svg>
+            Ver Checklist
+        </button>
+    </div>
+
+    <!-- Cómo funciona -->
+    <div class="up-steps">
+        <div class="up-step">
+            <div class="up-step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="12" y1="18" x2="12" y2="12"/>
+                    <line x1="9" y1="15" x2="15" y2="15"/>
+                </svg>
+            </div>
+            <div class="up-step-num">1</div>
+            <div class="up-step-text">Subí el Excel del checklist</div>
+        </div>
+        <div class="up-step-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <polyline points="9 18 15 12 9 6"/>
+            </svg>
+        </div>
+        <div class="up-step">
+            <div class="up-step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <div class="up-step-num">2</div>
+            <div class="up-step-text">Marcá los problemas encontrados</div>
+        </div>
+        <div class="up-step-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <polyline points="9 18 15 12 9 6"/>
+            </svg>
+        </div>
+        <div class="up-step">
+            <div class="up-step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+            </div>
+            <div class="up-step-num">3</div>
+            <div class="up-step-text">Descargá el checklist completado</div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PANTALLA 2 — CHECKLIST
+══════════════════════════════════════════════════════════ -->
+<div id="screenChecklist" class="rel-screen rel-checklist-dark" style="display:none">
+
+    <!-- Top bar -->
+    <div class="chk-topbar">
+        <div class="chk-topbar-left">
+            <button class="chk-btn-back" id="btnBack" title="Volver">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="chk-meta" id="chkMeta">Edificio — Unidad</div>
+        </div>
+        <div class="chk-topbar-center">
+            <div class="chk-progress-badge" id="chkProgressBadge">
+                <span class="prog-x" id="progX">0</span>
+                <span class="prog-sep"> problemas de </span>
+                <span class="prog-total" id="progTotal">0</span>
+            </div>
+        </div>
+        <div class="chk-topbar-right">
+            <button id="btnVozToggle" class="chk-btn-voz" title="Modo voz secuencial">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+                    <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+                    <path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/>
+                </svg>
+                <span id="btnVozLabel">Voz</span>
+            </button>
+            <button id="btnDescargar" class="chk-btn-dl">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Descargar Excel
+            </button>
+        </div>
+    </div>
+
+    <!-- Main layout -->
+    <div class="chk-layout">
+
+        <!-- Left: sections nav -->
+        <aside class="chk-sections" id="chkSections"></aside>
+
+        <!-- Right: items list -->
+        <main class="chk-items-panel">
+            <div class="chk-section-header" id="chkSectionHeader"></div>
+            <div class="chk-items-list" id="chkItemsList"></div>
+        </main>
+
+    </div>
+
+    <!-- Panel flotante de voz -->
+    <div class="voz-float-panel" id="vozFloatPanel" style="display:none">
+        <div class="voz-float-header">
+            <div class="voz-float-mic" id="vozFloatMic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+                    <path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/>
+                </svg>
+            </div>
+            <div class="voz-float-status" id="vozFloatStatus">Leyendo...</div>
+            <button class="voz-float-close" id="vozBarStop">✕</button>
+        </div>
+        <div class="voz-float-item" id="vozFloatItem">—</div>
+        <div class="voz-float-footer">
+            <div class="voz-float-wave">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="voz-float-progress" id="vozFloatProgress">1 / 0</div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PANTALLA 3 — DONE
+══════════════════════════════════════════════════════════ -->
+<div id="screenDone" class="rel-screen rel-done-screen" style="display:none">
+    <div class="done-card">
+        <div class="done-check-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="36" height="36">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </div>
+        <h2 class="done-title">¡Checklist descargado!</h2>
+        <p class="done-subtitle" id="doneSubtitle"></p>
+        <div class="done-stats" id="doneStats"></div>
+        <div class="done-next-tip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span>Ahora podés adjuntar este Excel al perfil del propietario desde la sección
+                <a href="{{ url_for('views.superadmin_page', page='usuarios') }}">Usuarios</a>.</span>
+        </div>
+        <button id="btnNuevo" class="done-btn-nuevo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Nuevo Relevamiento
+        </button>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block modals %}
+<!-- Toast / notificaciones -->
+<div class="toast-overlay" id="notifOverlay">
+    <div class="toast">
+        <div class="toast-icon" id="notifIcon"></div>
+        <div>
+            <div class="toast-title" id="notifTitle"></div>
+            <div class="toast-message" id="notifMessage"></div>
+        </div>
+        <button class="btn-toast-aceptar" id="notifClose">Aceptar</button>
+    </div>
+</div>
+
+<!-- Modal confirmar volver al inicio (perder datos) -->
+<div class="toast-overlay" id="backOverlay">
+    <div class="toast">
+        <div class="toast-icon toast-icon-warning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+        </div>
+        <div>
+            <div class="toast-title">¿Volver al inicio?</div>
+            <div class="toast-message">Se perderán los cambios del relevamiento actual.</div>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn-toast-aceptar" id="backBtnConfirm">Sí, volver</button>
+            <button class="btn-toast-cancelar" id="backBtnCancelar">Cancelar</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/pages/sa-relevamiento.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>s9000143_prn — Diagrama Relacional · PILAY S.A.</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #06060c; overflow: hidden; font-family: 'Segoe UI', -apple-system, sans-serif; }
+  svg { display: block; }
+  
+  #topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    background: linear-gradient(180deg, #0a0a14ee 0%, #0a0a1400 100%);
+    padding: 14px 20px 30px;
+    pointer-events: none;
+  }
+  #topbar-inner { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
+  
+  .logo {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #38bdf8, #a78bfa);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; color: #fff;
+  }
+  .title { font-size: 15px; font-weight: 800; color: #e8e8f0; letter-spacing: -0.3px; }
+  .subtitle { font-size: 10.5px; color: #666; font-family: 'JetBrains Mono', monospace; }
+  
+  .controls { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .btn {
+    width: 28px; height: 28px; border-radius: 6px; border: 1px solid #222;
+    background: #111118; color: #aaa; font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-weight: 600;
+    transition: border-color 0.15s;
+  }
+  .btn:hover { border-color: #444; color: #ddd; }
+  .btn-wide { width: auto; padding: 0 10px; margin-left: 6px; font-size: 11px; }
+  .zoom-label { font-size: 11px; color: #888; font-family: monospace; min-width: 40px; text-align: center; }
+  
+  #legend {
+    position: fixed; bottom: 14px; left: 14px; z-index: 10;
+    background: #0c0c16ee; border: 1px solid #1a1a2a; border-radius: 10px;
+    padding: 12px 16px; backdrop-filter: blur(8px);
+  }
+  .legend-title { font-size: 9px; color: #555; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; opacity: 0.8; }
+  .legend-label { font-size: 11px; color: #aaa; }
+  .legend-sep { margin-top: 10px; padding-top: 8px; border-top: 1px solid #1a1a2a; }
+  .legend-help { font-size: 10px; color: #666; line-height: 1.6; }
+  
+  #info-panel {
+    position: fixed; top: 70px; right: 14px; z-index: 10;
+    background: #0c0c16ee; border-radius: 10px; padding: 14px 18px;
+    backdrop-filter: blur(8px); max-width: 280px; min-width: 210px;
+    display: none;
+  }
+  #info-panel.visible { display: block; }
+  .info-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .info-name { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 14px; }
+  .info-count { font-size: 10px; color: #888; margin-bottom: 8px; }
+  .info-rel {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 8px; background: #111118; border-radius: 5px;
+    margin-bottom: 3px; cursor: pointer; border: 1px solid #1a1a28;
+    transition: border-color 0.15s; font-size: 11px;
+  }
+  .info-rel:hover { border-color: #444; }
+  .info-rel-dir { font-size: 11px; }
+  .info-rel-name { font-family: monospace; font-weight: 700; }
+  .info-rel-label { font-size: 9px; color: #555; margin-left: auto; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div id="topbar-inner">
+    <div class="logo">◈</div>
+    <div>
+      <div class="title">s9000143_prn — Diagrama Relacional</div>
+      <div class="subtitle">25 tablas · 30 relaciones · MySQL 5.7 · PILAY S.A.</div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="btn-zin" title="Zoom In">＋</button>
+      <span class="zoom-label" id="zoom-label">82%</span>
+      <button class="btn" id="btn-zout" title="Zoom Out">－</button>
+      <button class="btn btn-wide" id="btn-reset" title="Reset">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div id="legend">
+  <div class="legend-title">Módulos</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#38bdf8"></div><span class="legend-label">Entidades Principales</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fbbf24"></div><span class="legend-label">Gestión de Reclamos</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div><span class="legend-label">Comunicación</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#34d399"></div><span class="legend-label">Catálogos</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div><span class="legend-label">Proveedores</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f472b6"></div><span class="legend-label">Archivos</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#94a3b8"></div><span class="legend-label">Sistema</span></div>
+  <div class="legend-sep">
+    <div class="legend-title">Interacción</div>
+    <div class="legend-help">
+      🖱 Arrastrar tabla → mover<br>
+      🖱 Click tabla → ver relaciones<br>
+      ⚙ Scroll → zoom<br>
+      🖱 Drag fondo → paneo
+    </div>
+  </div>
+  <div class="legend-sep">
+    <div class="legend-title">Columnas</div>
+    <div class="legend-help">
+      <span style="color:#facc15">🔑 PK</span> — Primary Key<br>
+      <span style="color:#7dd3fc">🔗 FK</span> — Foreign Key
+    </div>
+  </div>
+</div>
+
+<div id="info-panel">
+  <div class="info-header">
+    <span class="info-name" id="info-name"></span>
+    <button class="btn" id="btn-close" style="width:24px;height:24px;font-size:11px">✕</button>
+  </div>
+  <div class="info-count" id="info-count"></div>
+  <div id="info-rels"></div>
+</div>
+
+<svg id="canvas" width="100%" height="100%"></svg>
+
+<script>
+const tables = [
+  { id: "edificio", group: "core", x: 520, y: 60, cols: ["edi_id PK","edi_nombre","edi_dire","edi_pcia","edi_loca","edi_compa","edi_fecha_entrega"] },
+  { id: "departamento", group: "core", x: 280, y: 60, cols: ["depa_id PK","depa_piso","depa_letra","depa_id_edificio FK","depa_id_usuario FK","depa_condicion"] },
+  { id: "usuario", group: "core", x: 40, y: 60, cols: ["usu_id PK","usu_user","usu_pass","usu_nombre","usu_apellido","usu_dni","usu_tel","usu_email","usu_id_edificio FK","usu_foto","usu_last_login"] },
+  { id: "admin", group: "core", x: 760, y: 60, cols: ["adm_id PK","adm_user","adm_pass","adm_nombre","adm_apellido","adm_dni","adm_tel","adm_email","adm_id_edificio FK","adm_foto","adm_last_login","adm_level","adm_grupo","adm_fecha_entrega","adm_piso_depto"] },
+  { id: "admin-santafe", group: "core", x: 1000, y: 60, cols: ["adm_id PK","adm_user","adm_pass","adm_nombre","adm_apellido","adm_dni","adm_tel","adm_email","adm_id_edificio FK","adm_foto","adm_last_login","adm_level","adm_grupo","adm_fecha_entrega"] },
+  { id: "problema", group: "reclamos", x: 430, y: 420, cols: ["pro_id PK","pro_rubro FK","pro_usuario FK","pro_lugar FK","pro_item FK","pro_foto1-4","pro_comentario","pro_dia_ini","pro_dia_fin","pro_activo","pro_admin FK","pro_informe","pro_nota","pro_profesional FK","pro_certi","pro_garantia","pro_visible","pro_edificio FK","pro_medio","pro_prioridad","pro_nombre_contacto"] },
+  { id: "problema-santafe", group: "reclamos", x: 40, y: 420, cols: ["pro_id PK","pro_rubro FK","pro_usuario","pro_lugar FK","pro_item FK","pro_foto1-4","pro_comentario","pro_dia_ini","pro_dia_fin","pro_activo","pro_admin","pro_profesional","pro_certi"] },
+  { id: "rechazado", group: "reclamos", x: 720, y: 580, cols: ["re_id PK","re_pro_id FK","re_fecha","re_pro_admin FK","re_motivo"] },
+  { id: "chat", group: "comunicacion", x: 430, y: 760, cols: ["chat_id PK","chat_reclamo_id FK","chat_user","chat_msg","chat_dia","chat_hora","chat_leido"] },
+  { id: "notas", group: "comunicacion", x: 190, y: 760, cols: ["notas_id PK","notas_reclamo_id FK","notas_user","notas_msg","notas_msg2","notas_dia","notas_hora","notas_leido","notas_trabajo"] },
+  { id: "rubro", group: "catalogo", x: 40, y: 250, cols: ["rubro_id PK","rubro_nombre","opcion_rubro"] },
+  { id: "lugar", group: "catalogo", x: 230, y: 250, cols: ["lugar_id PK","lugar_nombre","lugar_rubro FK"] },
+  { id: "item", group: "catalogo", x: 410, y: 250, cols: ["item_id PK","item_nombre","item_lugar FK"] },
+  { id: "proveedor", group: "proveedores", x: 860, y: 420, cols: ["prove_id PK","prove_nombre","prove_rubro_id FK","prove_direccion","prove_localidad","prove_tel","prove_mail","prove_adm_id FK"] },
+  { id: "prove_cat", group: "proveedores", x: 1100, y: 420, cols: ["prove_cat_id PK","prove_cat_nombre","prove_cat_detalle"] },
+  { id: "contratistas", group: "proveedores", x: 1100, y: 250, cols: ["contra_id PK","contra_id_edi FK","contra_rubro","contra_proveedor","contra_contacto"] },
+  { id: "boleta_proveedor", group: "proveedores", x: 680, y: 420, cols: ["bol_pro_id PK","bol_pro_reclamo FK","bol_pro_rubro FK","bol_pro_empresa FK","bol_pro_date_in","bol_pro_date_out","bol_pro_factura"] },
+  { id: "facturas", group: "archivos", x: 670, y: 760, cols: ["id PK","name","size","type","url","bol_pro_id FK","description"] },
+  { id: "files", group: "archivos", x: 870, y: 760, cols: ["id PK","name","size","type","url","title","description"] },
+  { id: "files_doc", group: "archivos", x: 1060, y: 760, cols: ["doc_id PK","doc_nombre","doc_subido","doc_size","doc_pro_id FK","doc_grupo_id FK"] },
+  { id: "grupo", group: "sistema", x: 1060, y: 600, cols: ["grupo_id PK","grupo_nombre","grupo_detalle"] },
+  { id: "log_login", group: "sistema", x: 900, y: 250, cols: ["id_login PK","admin_id FK","fecha"] },
+  { id: "acceso", group: "sistema", x: 620, y: 250, cols: ["acceso_id PK","acceso_user","acceso_pass","acceso_detalle"] },
+  { id: "backup", group: "sistema", x: 760, y: 250, cols: ["bkp_id PK","bkp_fecha","bkp_hora","bkp_tipo","bkp_ip","bkp_detalle"] },
+  { id: "filtro", group: "sistema", x: 1060, y: 140, cols: ["filtro_id PK","filtro_year","filtro_active"] },
+];
+
+const rels = [
+  { from: "departamento", to: "edificio", label: "depa_id_edificio" },
+  { from: "departamento", to: "usuario", label: "depa_id_usuario" },
+  { from: "usuario", to: "edificio", label: "usu_id_edificio" },
+  { from: "admin", to: "edificio", label: "adm_id_edificio" },
+  { from: "admin-santafe", to: "edificio", label: "adm_id_edificio" },
+  { from: "problema", to: "rubro", label: "pro_rubro" },
+  { from: "problema", to: "lugar", label: "pro_lugar" },
+  { from: "problema", to: "item", label: "pro_item" },
+  { from: "problema", to: "edificio", label: "pro_edificio" },
+  { from: "problema", to: "admin", label: "pro_admin" },
+  { from: "problema", to: "proveedor", label: "pro_profesional" },
+  { from: "problema-santafe", to: "rubro", label: "pro_rubro" },
+  { from: "problema-santafe", to: "lugar", label: "pro_lugar" },
+  { from: "problema-santafe", to: "item", label: "pro_item" },
+  { from: "chat", to: "problema", label: "chat_reclamo_id" },
+  { from: "notas", to: "problema", label: "notas_reclamo_id" },
+  { from: "rechazado", to: "problema", label: "re_pro_id" },
+  { from: "rechazado", to: "admin", label: "re_pro_admin" },
+  { from: "lugar", to: "rubro", label: "lugar_rubro" },
+  { from: "item", to: "lugar", label: "item_lugar" },
+  { from: "proveedor", to: "prove_cat", label: "prove_rubro_id" },
+  { from: "proveedor", to: "admin", label: "prove_adm_id" },
+  { from: "contratistas", to: "edificio", label: "contra_id_edi" },
+  { from: "boleta_proveedor", to: "problema", label: "bol_pro_reclamo" },
+  { from: "boleta_proveedor", to: "rubro", label: "bol_pro_rubro" },
+  { from: "boleta_proveedor", to: "proveedor", label: "bol_pro_empresa" },
+  { from: "facturas", to: "boleta_proveedor", label: "bol_pro_id" },
+  { from: "files_doc", to: "proveedor", label: "doc_pro_id" },
+  { from: "files_doc", to: "grupo", label: "doc_grupo_id" },
+  { from: "log_login", to: "admin", label: "admin_id" },
+];
+
+const groupCfg = {
+  core:         { color: "#38bdf8" },
+  reclamos:     { color: "#fbbf24" },
+  comunicacion: { color: "#a78bfa" },
+  catalogo:     { color: "#34d399" },
+  proveedores:  { color: "#f87171" },
+  archivos:     { color: "#f472b6" },
+  sistema:      { color: "#94a3b8" },
+};
+
+const TW = 200, RH = 16, HH = 30, PAD = 8;
+const NS = "http://www.w3.org/2000/svg";
+
+function tH(t) { return HH + t.cols.length * RH + PAD * 2; }
+
+// State
+let pos = {}; tables.forEach(t => pos[t.id] = { x: t.x, y: t.y });
+let selected = null, hovered = null;
+let zoom = 0.82, panX = 20, panY = 20;
+let dragging = null, dragOff = { x: 0, y: 0 };
+let isPanning = false, panStartX = 0, panStartY = 0;
+
+const svg = document.getElementById('canvas');
+const infoPanel = document.getElementById('info-panel');
+const infoName = document.getElementById('info-name');
+const infoCount = document.getElementById('info-count');
+const infoRels = document.getElementById('info-rels');
+
+// Defs
+const defs = document.createElementNS(NS, 'defs');
+defs.innerHTML = `
+  <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arr-a" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 Z" fill="#fbbf24"/></marker>
+  <marker id="arr-d" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 Z" fill="#333"/></marker>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.024)" stroke-width="0.5"/></pattern>
+`;
+svg.appendChild(defs);
+
+// Background
+const bgRect = document.createElementNS(NS, 'rect');
+bgRect.setAttribute('width', '100%'); bgRect.setAttribute('height', '100%');
+bgRect.setAttribute('fill', '#06060c'); bgRect.dataset.bg = 'true';
+svg.appendChild(bgRect);
+
+// Main group
+const mainG = document.createElementNS(NS, 'g');
+svg.appendChild(mainG);
+
+// Grid
+const gridRect = document.createElementNS(NS, 'rect');
+gridRect.setAttribute('x', '-2000'); gridRect.setAttribute('y', '-2000');
+gridRect.setAttribute('width', '6000'); gridRect.setAttribute('height', '6000');
+gridRect.setAttribute('fill', 'url(#grid)');
+mainG.appendChild(gridRect);
+
+// Rel group
+const relG = document.createElementNS(NS, 'g');
+mainG.appendChild(relG);
+
+// Table group
+const tblG = document.createElementNS(NS, 'g');
+mainG.appendChild(tblG);
+
+// Elements refs
+let relEls = [], tblEls = {};
+
+function getAnchor(f, t) {
+  const fh = tH(f), th = tH(t);
+  const fcx = f.x + TW/2, fcy = f.y + fh/2;
+  const tcx = t.x + TW/2, tcy = t.y + th/2;
+  const dx = tcx - fcx, dy = tcy - fcy;
+  let fx, fy, tx, ty;
+  if (Math.abs(dx) > Math.abs(dy)) {
+    if (dx > 0) { fx = f.x+TW; fy = fcy; tx = t.x; ty = tcy; }
+    else { fx = f.x; fy = fcy; tx = t.x+TW; ty = tcy; }
+  } else {
+    if (dy > 0) { fx = fcx; fy = f.y+fh; tx = tcx; ty = t.y; }
+    else { fx = fcx; fy = f.y; tx = tcx; ty = t.y+th; }
+  }
+  return { fx, fy, tx, ty };
+}
+
+function buildRels() {
+  relG.innerHTML = '';
+  relEls = [];
+  rels.forEach((r, i) => {
+    const fT = tables.find(t => t.id === r.from);
+    const tT = tables.find(t => t.id === r.to);
+    const g = document.createElementNS(NS, 'g');
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke-width', '1');
+    g.appendChild(path);
+    
+    const lg = document.createElementNS(NS, 'g');
+    lg.style.display = 'none';
+    const lRect = document.createElementNS(NS, 'rect');
+    lRect.setAttribute('rx', '4'); lRect.setAttribute('height', '18');
+    lRect.setAttribute('fill', '#1a1510ee'); lRect.setAttribute('stroke', '#fbbf2440');
+    lRect.setAttribute('stroke-width', '0.5');
+    lg.appendChild(lRect);
+    const lText = document.createElementNS(NS, 'text');
+    lText.setAttribute('text-anchor', 'middle'); lText.setAttribute('font-size', '9');
+    lText.setAttribute('font-family', "'JetBrains Mono', monospace"); lText.setAttribute('fill', '#fbbf24cc');
+    lText.textContent = r.label;
+    lg.appendChild(lText);
+    g.appendChild(lg);
+    
+    relG.appendChild(g);
+    relEls.push({ g, path, lg, lRect, lText, rel: r, fT, tT });
+  });
+}
+
+function buildTables() {
+  tblG.innerHTML = '';
+  tblEls = {};
+  tables.forEach(t => {
+    const gc = groupCfg[t.group];
+    const h = tH(t);
+    const g = document.createElementNS(NS, 'g');
+    g.style.cursor = 'pointer';
+    g.style.transition = 'opacity 0.3s ease';
+
+    // Shadow
+    const sh = document.createElementNS(NS, 'rect');
+    sh.setAttribute('x','3'); sh.setAttribute('y','3');
+    sh.setAttribute('width', TW); sh.setAttribute('height', h);
+    sh.setAttribute('rx','8'); sh.setAttribute('fill','#00000040');
+    g.appendChild(sh);
+
+    // Body
+    const body = document.createElementNS(NS, 'rect');
+    body.setAttribute('width', TW); body.setAttribute('height', h);
+    body.setAttribute('rx','8'); body.setAttribute('fill','#0c0c16');
+    body.setAttribute('stroke','#1a1a2a'); body.setAttribute('stroke-width','1');
+    g.appendChild(body);
+
+    // Header bg
+    const hbg = document.createElementNS(NS, 'rect');
+    hbg.setAttribute('width', TW); hbg.setAttribute('height', HH);
+    hbg.setAttribute('rx','8'); hbg.setAttribute('fill', gc.color + '18');
+    g.appendChild(hbg);
+    const hbg2 = document.createElementNS(NS, 'rect');
+    hbg2.setAttribute('y', HH-8); hbg2.setAttribute('width', TW);
+    hbg2.setAttribute('height','8'); hbg2.setAttribute('fill', gc.color + '18');
+    g.appendChild(hbg2);
+
+    // Header line
+    const hline = document.createElementNS(NS, 'line');
+    hline.setAttribute('x1','0'); hline.setAttribute('y1', HH);
+    hline.setAttribute('x2', TW); hline.setAttribute('y2', HH);
+    hline.setAttribute('stroke', gc.color + '30'); hline.setAttribute('stroke-width','1');
+    g.appendChild(hline);
+
+    // Dot
+    const dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx','14'); dot.setAttribute('cy', HH/2);
+    dot.setAttribute('r','4'); dot.setAttribute('fill', gc.color); dot.setAttribute('opacity','0.8');
+    g.appendChild(dot);
+
+    // Name
+    const name = document.createElementNS(NS, 'text');
+    name.setAttribute('x','26'); name.setAttribute('y', HH/2 + 4.5);
+    name.setAttribute('font-size','12'); name.setAttribute('font-family',"'JetBrains Mono', monospace");
+    name.setAttribute('font-weight','700'); name.setAttribute('fill', gc.color);
+    name.setAttribute('letter-spacing','0.3px');
+    name.textContent = t.id;
+    g.appendChild(name);
+
+    // Columns
+    t.cols.forEach((col, ci) => {
+      const isPK = col.includes(' PK');
+      const isFK = col.includes(' FK');
+      const colName = col.replace(/ PK| FK/g, '');
+      const yPos = HH + PAD + ci * RH + 11;
+      const txt = document.createElementNS(NS, 'text');
+      txt.setAttribute('x', isPK || isFK ? '12' : '28');
+      txt.setAttribute('y', yPos); txt.setAttribute('font-size','10');
+      txt.setAttribute('font-family',"'JetBrains Mono', monospace");
+      txt.setAttribute('fill', isPK ? '#facc15' : isFK ? '#7dd3fc' : '#777');
+      txt.textContent = (isPK ? '🔑 ' : isFK ? '🔗 ' : '') + colName;
+      g.appendChild(txt);
+    });
+
+    // Events
+    g.addEventListener('mousedown', e => { startDrag(t.id, e); });
+    g.addEventListener('mouseenter', () => { if (!dragging) { hovered = t.id; render(); } });
+    g.addEventListener('mouseleave', () => { hovered = null; render(); });
+    g.addEventListener('click', e => { e.stopPropagation(); selected = selected === t.id ? null : t.id; render(); updateInfo(); });
+
+    tblG.appendChild(g);
+    tblEls[t.id] = { g, body, dot };
+  });
+}
+
+function updateInfo() {
+  if (!selected) {
+    infoPanel.classList.remove('visible');
+    return;
+  }
+  const t = tables.find(x => x.id === selected);
+  const gc = groupCfg[t.group];
+  infoPanel.style.borderColor = gc.color + '40';
+  infoPanel.classList.add('visible');
+  infoName.textContent = selected;
+  infoName.style.color = gc.color;
+  
+  const aRels = rels.filter(r => r.from === selected || r.to === selected);
+  infoCount.textContent = aRels.length + ' relación' + (aRels.length !== 1 ? 'es' : '');
+  
+  infoRels.innerHTML = '';
+  aRels.forEach(r => {
+    const isOut = r.from === selected;
+    const other = isOut ? r.to : r.from;
+    const otherT = tables.find(x => x.id === other);
+    const oc = groupCfg[otherT?.group]?.color || '#888';
+    
+    const div = document.createElement('div');
+    div.className = 'info-rel';
+    div.innerHTML = `
+      <span class="info-rel-dir" style="color:${isOut ? '#fbbf24' : '#38bdf8'}">${isOut ? '→' : '←'}</span>
+      <span class="info-rel-name" style="color:${oc}">${other}</span>
+      <span class="info-rel-label">${r.label}</span>
+    `;
+    div.addEventListener('click', () => { selected = other; render(); updateInfo(); });
+    infoRels.appendChild(div);
+  });
+}
+
+function render() {
+  mainG.setAttribute('transform', `translate(${panX},${panY}) scale(${zoom})`);
+  document.getElementById('zoom-label').textContent = Math.round(zoom * 100) + '%';
+  
+  const active = selected || hovered;
+  const aRels = active ? rels.filter(r => r.from === active || r.to === active) : [];
+  const connected = new Set();
+  if (active) { aRels.forEach(r => { connected.add(r.from); connected.add(r.to); }); }
+
+  // Update rels
+  relEls.forEach(re => {
+    const fPos = pos[re.rel.from];
+    const tPos = pos[re.rel.to];
+    const fT = { ...re.fT, ...fPos };
+    const tT = { ...re.tT, ...tPos };
+    const a = getAnchor(fT, tT);
+    const dx = a.tx - a.fx, dy = a.ty - a.fy;
+    let cx1, cy1, cx2, cy2;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      cx1 = a.fx + dx*0.4; cy1 = a.fy; cx2 = a.tx - dx*0.4; cy2 = a.ty;
+    } else {
+      cx1 = a.fx; cy1 = a.fy + dy*0.4; cx2 = a.tx; cy2 = a.ty - dy*0.4;
+    }
+    re.path.setAttribute('d', `M ${a.fx} ${a.fy} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${a.tx} ${a.ty}`);
+    
+    const isActive = active && (re.rel.from === active || re.rel.to === active);
+    const isDimmed = active && !isActive;
+    
+    re.path.setAttribute('stroke', isActive ? '#fbbf2480' : isDimmed ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.08)');
+    re.path.setAttribute('stroke-width', isActive ? '2' : '1');
+    re.path.setAttribute('stroke-dasharray', isActive ? 'none' : '4 4');
+    re.path.setAttribute('marker-end', isActive ? 'url(#arr-a)' : 'url(#arr-d)');
+    re.path.setAttribute('filter', isActive ? 'url(#glow)' : '');
+    
+    if (isActive) {
+      const mx = (a.fx + a.tx)/2, my = (a.fy + a.ty)/2;
+      const lw = re.rel.label.length * 6.4 + 12;
+      re.lRect.setAttribute('x', mx - lw/2); re.lRect.setAttribute('y', my - 9);
+      re.lRect.setAttribute('width', lw);
+      re.lText.setAttribute('x', mx); re.lText.setAttribute('y', my + 4);
+      re.lg.style.display = '';
+    } else {
+      re.lg.style.display = 'none';
+    }
+  });
+
+  // Update tables
+  tables.forEach(t => {
+    const p = pos[t.id];
+    const el = tblEls[t.id];
+    el.g.setAttribute('transform', `translate(${p.x},${p.y})`);
+    
+    const gc = groupCfg[t.group];
+    const isActive_ = t.id === active;
+    const isConn = connected.has(t.id);
+    const isDimmed = active && !isActive_ && !isConn;
+    
+    el.g.style.opacity = isDimmed ? '0.15' : '1';
+    el.body.setAttribute('stroke', isActive_ ? gc.color : isConn ? gc.color + '60' : '#1a1a2a');
+    el.body.setAttribute('stroke-width', isActive_ ? '2' : '1');
+  });
+}
+
+function startDrag(id, e) {
+  e.stopPropagation();
+  dragging = id;
+  selected = id;
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  const sp = pt.matrixTransform(svg.getScreenCTM().inverse());
+  dragOff.x = (sp.x - panX) / zoom - pos[id].x;
+  dragOff.y = (sp.y - panY) / zoom - pos[id].y;
+  updateInfo();
+  render();
+}
+
+// Global events
+svg.addEventListener('mousedown', e => {
+  if (e.target === svg || e.target === bgRect || e.target === gridRect) {
+    isPanning = true;
+    panStartX = e.clientX - panX;
+    panStartY = e.clientY - panY;
+    svg.style.cursor = 'grabbing';
+    // Deselect if clicking bg
+    if (!dragging) { selected = null; hovered = null; updateInfo(); render(); }
+  }
+});
+
+window.addEventListener('mousemove', e => {
+  if (isPanning) {
+    panX = e.clientX - panStartX;
+    panY = e.clientY - panStartY;
+    render();
+  }
+  if (dragging) {
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    const sp = pt.matrixTransform(svg.getScreenCTM().inverse());
+    pos[dragging] = {
+      x: (sp.x - panX) / zoom - dragOff.x,
+      y: (sp.y - panY) / zoom - dragOff.y,
+    };
+    render();
+  }
+});
+
+window.addEventListener('mouseup', () => {
+  isPanning = false; dragging = null;
+  svg.style.cursor = 'grab';
+});
+
+svg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const d = e.deltaY > 0 ? -0.06 : 0.06;
+  zoom = Math.min(2.5, Math.max(0.2, zoom + d));
+  render();
+}, { passive: false });
+
+// Buttons
+document.getElementById('btn-zin').addEventListener('click', () => { zoom = Math.min(2.5, zoom + 0.15); render(); });
+document.getElementById('btn-zout').addEventListener('click', () => { zoom = Math.max(0.2, zoom - 0.15); render(); });
+document.getElementById('btn-reset').addEventListener('click', () => {
+  zoom = 0.82; panX = 20; panY = 20;
+  tables.forEach(t => pos[t.id] = { x: t.x, y: t.y });
+  selected = null; hovered = null;
+  updateInfo(); render();
+});
+document.getElementById('btn-close').addEventListener('click', () => {
+  selected = null; updateInfo(); render();
+});
+
+// Resize
+window.addEventListener('resize', () => {
+  svg.setAttribute('width', window.innerWidth);
+  svg.setAttribute('height', window.innerHeight);
+});
+svg.setAttribute('width', window.innerWidth);
+svg.setAttribute('height', window.innerHeight);
+
+// Init
+buildRels();
+buildTables();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+{% extends "base_superadmin.html" %}
+{% set active_page = "estadisticas" %}
+
+{% block title %}Estadisticas - Super Administrador | PILAY{% endblock %}
+
+{% block extra_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sa-estadisticas.css') }}">
+{% endblock %}
+
+{% block cdn_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h1 class="page-title">
+                            <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 20V10M12 20V4M6 20v-6"/>
+                            </svg>
+                            DASHBOARD DE ESTADISTICAS
+                        </h1>
+                        <p class="page-subtitle" id="subtituloPeriodo">Cargando datos...</p>
+                    </div>
+                    <div class="page-header-right">
+                        <div class="filtros-form">
+                            <div>
+                                <label class="filter-label">Periodo:</label>
+                                <select class="form-select-sm" id="selectPeriodo">
+                                    <option value="30">Ultimos 30 dias</option>
+                                    <option value="90" selected>Ultimos 90 dias</option>
+                                    <option value="180">Ultimos 6 meses</option>
+                                    <option value="365">Ultimo año</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="filter-label">Edificio:</label>
+                                <select class="form-select-sm" id="selectEdificioFiltro">
+                                    <option value="todos">Todos los edificios</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="filter-label">Estado:</label>
+                                <select class="form-select-sm" id="selectEstadoFiltro">
+                                    <option value="todos">Todos los estados</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" id="btnActualizar" style="padding:0.4rem 1rem;font-size:0.8rem;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;margin-right:4px;">
+                                    <path d="M23 4v6h-6"/>
+                                    <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+                                </svg>
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards de Resumen -->
+                <div class="stats-cards-grid">
+                    <div class="stat-card stat-card-primary">
+                        <div class="stat-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card-content">
+                            <span class="stat-card-label">TOTAL RECLAMOS</span>
+                            <span class="stat-card-value" id="totalReclamos">-</span>
+                            <span class="stat-card-percentage">Periodo seleccionado</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-warning">
+                        <div class="stat-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card-content">
+                            <span class="stat-card-label">EN PROCESO</span>
+                            <span class="stat-card-value" id="enProceso">-</span>
+                            <span class="stat-card-percentage" id="enProcesoPct">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-success">
+                        <div class="stat-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <polyline points="22,4 12,14.01 9,11.01"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card-content">
+                            <span class="stat-card-label">FINALIZADOS</span>
+                            <span class="stat-card-value" id="finalizados">-</span>
+                            <span class="stat-card-percentage" id="finalizadosPct">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-info">
+                        <div class="stat-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card-content">
+                            <span class="stat-card-label">TIEMPO PROMEDIO</span>
+                            <span class="stat-card-value" id="tiempoPromedio">-</span>
+                            <span class="stat-card-unit">dias</span>
+                            <span class="stat-card-percentage">Duracion promedio de resolucion</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graficos Principales -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <h3>EVOLUCION MENSUAL DE RECLAMOS</h3>
+                            <div class="chart-legend">
+                                <span class="legend-item"><span class="legend-color legend-new"></span> Nuevos</span>
+                                <span class="legend-item"><span class="legend-color legend-closed"></span> Cerrados</span>
+                            </div>
+                        </div>
+                        <div class="chart-card-body">
+                            <canvas id="chartEvolucionMensual"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <h3>DISTRIBUCION POR ESTADO</h3>
+                        </div>
+                        <div class="chart-card-body">
+                            <canvas id="chartDistribucionEstado"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graficos Secundarios -->
+                <div class="charts-grid charts-grid-3">
+                    <div class="chart-card">
+                        <div class="chart-card-header"><h3>RECLAMOS POR EDIFICIO</h3></div>
+                        <div class="chart-card-body"><canvas id="chartPorEdificio"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-card-header"><h3>TOP RUBROS RECURRENTES</h3></div>
+                        <div class="chart-card-body"><canvas id="chartPorRubro"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <h3>TIEMPO DE RESOLUCION</h3>
+                            <span class="chart-subtitle">(Reclamos finalizados)</span>
+                        </div>
+                        <div class="chart-card-body"><canvas id="chartTiempoResolucion"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- Tablas de Detalle -->
+                <div class="tables-grid">
+                    <div class="table-card-sm">
+                        <div class="table-card-header"><h3>EDIFICIOS CON MAS RECLAMOS</h3></div>
+                        <div class="table-responsive">
+                            <table class="data-table-sm">
+                                <thead>
+                                    <tr><th>Edificio</th><th>Total</th><th>En Proceso</th><th>Finalizados</th><th>Tiempo Promedio</th></tr>
+                                </thead>
+                                <tbody id="tablaEdificios"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="table-card-sm">
+                        <div class="table-card-header"><h3>RECLAMOS MAS ANTIGUOS EN PROCESO</h3></div>
+                        <div class="table-responsive">
+                            <table class="data-table-sm">
+                                <thead>
+                                    <tr><th># ID</th><th>Edificio</th><th>Dias</th><th>Prioridad</th><th>Grupo Admin</th></tr>
+                                </thead>
+                                <tbody id="tablaAntiguos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metricas de Eficiencia -->
+                <div class="metrics-card">
+                    <div class="metrics-header"><h3>METRICAS DE EFICIENCIA</h3></div>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-label">Tasa de Cierre</span>
+                            <span class="metric-value" id="metricTasaCierre">-</span>
+                            <div class="metric-bar"><div class="metric-bar-fill" id="barTasaCierre" style="width:0%"></div></div>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Desestimados</span>
+                            <span class="metric-value" id="metricDesestimados">-</span>
+                            <div class="metric-bar"><div class="metric-bar-fill" id="barDesestimados" style="width:0%"></div></div>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Tiempo Respuesta</span>
+                            <span class="metric-value" id="metricTiempo">-</span>
+                            <div class="metric-bar"><div class="metric-bar-fill" id="barTiempo" style="width:0%"></div></div>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Eficiencia</span>
+                            <span class="metric-value" id="metricEficiencia">-</span>
+                            <div class="metric-bar"><div class="metric-bar-fill" id="barEficiencia" style="width:0%"></div></div>
+                        </div>
+                    </div>
+                </div>
+{% endblock %}
+
+{% block modals %}
+
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/pages/sa-estadisticas.js') }}"></script>
+{% endblock %}

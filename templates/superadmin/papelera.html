@@ -1,0 +1,164 @@
+{% extends "base_superadmin.html" %}
+{% set active_page = "papelera" %}
+
+{% block title %}Papelera - Super Administrador | PILAY{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h1 class="page-title">
+                            <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3,6 5,6 21,6"/>
+                                <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                            </svg>
+                            Papelera de reclamos
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Filtros -->
+                <div class="filters-card">
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <span class="filter-label-title">RECLAMOS ELIMINADOS</span>
+                        </div>
+
+                        <div class="filter-group filter-radios">
+                            <label class="radio-filter">
+                                <input type="radio" name="filtroPapelera" value="todos" checked>
+                                <span class="radio-custom"></span>
+                                Todos
+                            </label>
+                            <label class="radio-filter">
+                                <input type="radio" name="filtroPapelera" value="activos">
+                                <span class="radio-custom radio-red"></span>
+                                Activos
+                            </label>
+                            <label class="radio-filter">
+                                <input type="radio" name="filtroPapelera" value="finalizados">
+                                <span class="radio-custom radio-green"></span>
+                                Finalizados
+                            </label>
+                            <label class="radio-filter">
+                                <input type="radio" name="filtroPapelera" value="rechazados">
+                                <span class="radio-custom"></span>
+                                Rechazados
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filters-row filters-row-secondary">
+                        <div class="filter-group">
+                            <label class="filter-label">Mostrar</label>
+                            <select class="form-select form-select-sm" id="selectMostrar">
+                                <option value="10" selected>10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                            <span class="filter-text">registros</span>
+                        </div>
+
+                        <div class="filter-group filter-search">
+                            <label class="filter-label">Buscar:</label>
+                            <input type="text" class="form-input form-input-sm" id="inputBuscar" placeholder="Buscar...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Papelera -->
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="tablaPapelera">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="id">
+                                        # ID
+                                        <svg class="sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 5v14M5 12l7-7 7 7"/>
+                                        </svg>
+                                    </th>
+                                    <th class="sortable" data-sort="fecha">
+                                        Fecha
+                                        <svg class="sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 5v14M5 12l7-7 7 7"/>
+                                        </svg>
+                                    </th>
+                                    <th class="sortable" data-sort="edificio">
+                                        Edi/Depto
+                                        <svg class="sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 5v14M5 12l7-7 7 7"/>
+                                        </svg>
+                                    </th>
+                                    <th>Mensajes</th>
+                                    <th>Notas</th>
+                                    <th class="sortable" data-sort="estado">
+                                        Estado
+                                        <svg class="sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 5v14M5 12l7-7 7 7"/>
+                                        </svg>
+                                    </th>
+                                    <th>Admin Grupo</th>
+                                    <th>Certificacion</th>
+                                    <th class="th-actions">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyPapelera">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Paginación -->
+                    <div class="table-footer">
+                        <div class="table-info"></div>
+                        <div class="pagination"></div>
+                    </div>
+                </div>
+{% endblock %}
+
+{% block modals %}
+
+    </div>
+
+    <!-- Modal Confirmar Restauracion Centrado -->
+    <div class="toast-overlay" id="modalRestaurar">
+        <div class="toast">
+            <div class="toast-icon toast-icon-info">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/>
+                    <path d="M3 3v5h5"/>
+                </svg>
+            </div>
+            <div class="toast-title">Confirmar Restauracion</div>
+            <div class="toast-message">Esta seguro que desea restaurar el reclamo <strong id="reclamoRestaurar">#—</strong>?</div>
+            <p class="text-muted" style="font-size: 0.875rem; margin-top: 0.5rem;">Motivo de eliminacion: <em id="motivoEliminacion">—</em></p>
+            <p class="text-muted" style="font-size: 0.875rem;">El reclamo volvera a aparecer en la lista principal.</p>
+            <div class="toast-actions" style="display: flex; gap: 0.75rem; justify-content: center; margin-top: 1rem;">
+                <button class="btn btn-secondary" id="btnCancelarRestaurar">Cancelar</button>
+                <button class="btn btn-warning" id="btnConfirmarRestaurar">Restaurar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notificacion -->
+    <div class="toast-overlay" id="toastOverlay">
+        <div class="toast" id="toast">
+            <div class="toast-icon" id="toastIcon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                    <polyline points="22,4 12,14.01 9,11.01"/>
+                </svg>
+            </div>
+            <div class="toast-title" id="toastTitle">Exito</div>
+            <div class="toast-message" id="toastMessage">Operacion completada</div>
+            <div class="toast-actions">
+                <button class="btn btn-primary" id="toastClose">Aceptar</button>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/pages/sa-papelera.js') }}"></script>
+{% endblock %}

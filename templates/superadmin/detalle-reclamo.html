@@ -1,0 +1,513 @@
+{% extends "base_superadmin.html" %}
+{% set active_page = "detalle-reclamo" %}
+
+{% block title %}Detalle Reclamo - Super Administrador | PILAY{% endblock %}
+
+{% block content %}
+<!-- Cabecera del Ticket -->
+                <div class="ticket-header">
+                    <div class="ticket-header-info">
+                        <span class="ticket-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="3" y1="9" x2="21" y2="9"/>
+                            </svg>
+                        </span>
+                        <span class="ticket-label">ESTADO DEL RECLAMO #</span>
+                        <span class="ticket-number">—</span>
+                        <span class="ticket-separator">|</span>
+                        <span class="ticket-icon-small">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </span>
+                        <span class="ticket-date">—</span>
+                        <span class="ticket-separator">|</span>
+                        <span class="ticket-icon-small">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                                <line x1="9" y1="22" x2="9" y2="2"/>
+                            </svg>
+                        </span>
+                        <span class="ticket-depto">—</span>
+                    </div>
+                    <div class="ticket-header-actions">
+                    </div>
+                </div>
+
+                <!-- Info General del Ticket -->
+                <div class="ticket-info-card">
+                    <div class="ticket-info-grid">
+                        <div class="info-item">
+                            <span class="info-label">FECHA INICIO:</span>
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">FECHA CIERRE:</span>
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">EDIFICIO:</span>
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">TEL DE CONTACTO:</span>
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">NOMBRE CONTACTO:</span>
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">ENTREGA DEPTO:</span>
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">VÍNCULO:</span>
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">TEL PROPIETARIO:</span>
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">EMAIL PROPIETARIO:</span>
+                            <span class="info-value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fotos del Usuario -->
+                <div class="section-card">
+                    <div class="section-header section-header-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21,15 16,10 5,21"/>
+                        </svg>
+                        <span>Fotos Usuario:</span>
+                    </div>
+                    <div class="section-body">
+                        <div class="photos-grid" id="userPhotosGrid">
+                            <!-- JS carga las fotos desde /api/reclamos/:id -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NUEVOS CAMPOS: Estado, Prioridad, Garantía, Pack Mejoras -->
+                <div class="section-card">
+                    <div class="section-header section-header-teal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 20h9"/>
+                            <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                        </svg>
+                        <span>Configuracion del Reclamo:</span>
+                    </div>
+                    <div class="section-body">
+                        <div class="config-grid">
+                            <div class="config-item">
+                                <label class="config-label">Estado:</label>
+                                <select class="form-select" id="selectEstado">
+                                    <!-- Opciones cargadas desde /api/catalogos/estados -->
+                                </select>
+                            </div>
+                            <div class="config-item" id="motivoCierreContainer" style="display: none;">
+                                <label class="config-label">Motivo de Cierre: <span class="required">*</span></label>
+                                <textarea class="form-textarea" id="textMotivoCierre" rows="2" placeholder="Ingrese el motivo de cierre..."></textarea>
+                            </div>
+                            <div class="config-item" id="motivoDesestimadoContainer" style="display: none;">
+                                <label class="config-label">Motivo de Desestimacion: <span class="required">*</span></label>
+                                <textarea class="form-textarea" id="textMotivoDesestimado" rows="2" placeholder="Ingrese el motivo de desestimacion..."></textarea>
+                            </div>
+                            <div class="config-item">
+                                <label class="config-label">Prioridad:</label>
+                                <select class="form-select" id="selectPrioridad">
+                                    <option value="baja">BAJA</option>
+                                    <option value="media" selected>MEDIA</option>
+                                    <option value="alta">ALTA</option>
+                                </select>
+                            </div>
+                            <div class="config-item">
+                                <label class="config-label">Garantia:</label>
+                                <div class="toggle-buttons">
+                                    <button class="toggle-btn active" data-value="si">SI</button>
+                                    <button class="toggle-btn" data-value="no">NO</button>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label class="config-label">Pack Mejoras:</label>
+                                <div class="toggle-buttons">
+                                    <button class="toggle-btn" data-value="si">SI</button>
+                                    <button class="toggle-btn active" data-value="no">NO</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="config-actions">
+                            <button class="btn btn-primary" id="btnGuardarConfig">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                                    <polyline points="17,21 17,13 7,13 7,21"/>
+                                    <polyline points="7,3 7,8 15,8"/>
+                                </svg>
+                                Guardar Configuracion
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalles del Reclamo -->
+                <div class="section-card">
+                    <div class="section-header section-header-green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                        <span>DETALLES DEL RECLAMO</span>
+                    </div>
+                    <div class="section-body">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">RUBRO:</span>
+                                <span class="detail-value">—</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">LUGAR:</span>
+                                <span class="detail-value">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">SECTOR:</span>
+                                <span class="detail-value">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">DETALLE:</span>
+                                <span class="detail-value">-</span>
+                            </div>
+                        </div>
+                        <div class="detail-comentario">
+                            <span class="detail-label">COMENTARIO:</span>
+                            <p class="detail-text">—</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mensajería con el Usuario -->
+                <div class="section-card">
+                    <div class="section-header section-header-green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                        </svg>
+                        <span>MENSAJERIA CON EL USUARIO</span>
+                    </div>
+                    <div class="section-body">
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chatMessages">
+                                <!-- Los mensajes se cargan dinámicamente -->
+                                <div class="chat-empty">
+                                    <p>No hay mensajes en esta conversacion.</p>
+                                </div>
+                            </div>
+                            <div class="chat-input-container">
+                                <textarea class="form-textarea" id="textMensaje" rows="3" placeholder="Ingrese su consulta ..." maxlength="720"></textarea>
+                                <div class="chat-input-footer">
+                                    <span class="char-counter"><span id="charCount">0</span>/720</span>
+                                    <button class="btn btn-primary" id="btnEnviarMensaje">Enviar Mensaje</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A Cargo Info (SA puede ver quién tiene el reclamo) -->
+                <div id="aCargoContainer" style="display:none;margin-bottom:1rem;">
+                    <div class="section-card">
+                        <div class="section-header section-header-teal">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <span>A Cargo del Reclamo</span>
+                        </div>
+                        <div class="section-body">
+                            <p style="margin:0;font-size:0.95rem;">Este reclamo fue aceptado por: <strong id="aCargoInfo">-</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Derivar el Reclamo -->
+                <div class="section-card section-card-salmon">
+                    <div class="section-header-colored">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13"/>
+                            <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                        <span>Derivar el Reclamo ID: <span class="derivar-reclamo-id">—</span> a:</span>
+                    </div>
+                    <div class="section-body-colored">
+                        <div class="derivar-form">
+                            <div class="derivar-row">
+                                <select class="form-select" id="selectGrupoAdmin">
+                                    <option value="">Cargando grupos...</option>
+                                </select>
+                                <button class="btn btn-primary" id="btnDerivar">Derivar</button>
+                            </div>
+                            <p class="derivar-date">—</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Separador Seccion Interna -->
+                <div class="internal-section-divider">
+                    <div class="internal-section-line"></div>
+                    <div class="internal-section-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        </svg>
+                        <span>SECCION INTERNA</span>
+                    </div>
+                    <div class="internal-section-line"></div>
+                </div>
+
+                <!-- INFORME Y EVIDENCIAS (Unificado) -->
+                <div class="section-card">
+                    <div class="section-header section-header-yellow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                        </svg>
+                        <span>Informe y Evidencias</span>
+                    </div>
+                    <div class="section-body">
+                        <!-- Tipo de Trabajo con Descripcion -->
+                        <div class="informe-tipo-trabajo">
+                            <div class="informe-tipo-trabajo-row">
+                                <div class="informe-tipo-trabajo-field">
+                                    <label class="informe-tipo-trabajo-label">Tipo de Trabajo</label>
+                                    <input type="text" class="form-input" id="inputTipoTrabajo" placeholder="Ej: Reparacion de griferia, Cambio de canilla, etc.">
+                                </div>
+                                <div class="informe-descripcion-field">
+                                    <label class="informe-descripcion-label">Descripcion</label>
+                                    <input type="text" class="form-input" id="inputDescripcionTrabajo" placeholder="Detalle breve del trabajo realizado...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nota de limite -->
+                        <div class="informe-limite-nota">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <span>Se permiten hasta <strong>4 fotos</strong> y <strong>4 archivos</strong> como maximo.</span>
+                        </div>
+
+                        <!-- Agregar Evidencia -->
+                        <div class="evidencia-add-form" id="evidenciaAddForm">
+                            <div class="evidencia-form-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                <span>Agregar Evidencia (Foto o Documento)</span>
+                            </div>
+                            <div class="evidencia-form-row">
+                                <div>
+                                    <label class="evidencia-file-btn" id="evidenciaFileBtn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                            <polyline points="17,8 12,3 7,8"/>
+                                            <line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                        <span id="evidenciaFileBtnText">Seleccionar archivo</span>
+                                        <input type="file" id="evidenciaFileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" hidden>
+                                    </label>
+                                    <div class="evidencia-file-name" id="evidenciaFileName"></div>
+                                </div>
+                                <button class="btn btn-primary" id="btnAgregarEvidencia">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                    </svg>
+                                    Agregar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Lista de Evidencias (se genera por JS) -->
+                        <div class="evidencias-list" id="evidenciasList"></div>
+                    </div>
+                </div>
+
+                <!-- Checklist del Propietario -->
+                <div class="section-card" id="checklistSection" style="display:none;">
+                    <div class="section-header section-header-green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                        </svg>
+                        <span>Checklist del Propietario</span>
+                    </div>
+                    <div class="section-body" id="checklistBody">
+                        <div id="checklistContent"></div>
+                    </div>
+                </div>
+
+                <!-- Asignar Proveedores -->
+                <div class="section-card section-card-collapsible">
+                    <div class="section-header section-header-lightblue collapsible" data-target="proveedoresContent">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                        </svg>
+                        <span>Asignar Proveedores</span>
+                        <svg class="collapse-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </div>
+                    <div class="section-body" id="proveedoresContent">
+                        <div class="proveedores-form">
+                            <div class="proveedores-inputs">
+                                <div class="form-group">
+                                    <label class="form-label">Categoría:</label>
+                                    <select class="form-select" id="selectRubroProveedor">
+                                        <option value="">Cargando...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Empresa:</label>
+                                    <select class="form-select" id="selectEmpresaProveedor">
+                                        <option value="">Debe seleccionar el paso anterior</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Asignado dia:</label>
+                                    <input type="date" class="form-input" id="inputFechaAsignado">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Fin dia:</label>
+                                    <input type="date" class="form-input" id="inputFechaFin">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Nro Factura:</label>
+                                    <input type="text" class="form-input" id="inputNroFactura">
+                                </div>
+                                <div class="form-group form-group-action">
+                                    <button class="btn btn-primary" id="btnAsignarProveedor">Asignar</button>
+                                </div>
+                            </div>
+                            <!-- Link Proveedores Mejorado -->
+                            <a href="#" class="proveedores-link-card">
+                                <div class="proveedores-link-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                                    </svg>
+                                </div>
+                                <div class="proveedores-link-content">
+                                    <div class="proveedores-link-title">Ver Proveedores Asignados</div>
+                                    <div class="proveedores-link-subtitle">—</div>
+                                </div>
+                                <div class="proveedores-link-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 18l6-6-6-6"/>
+                                    </svg>
+                                </div>
+                            </a>
+                            <div class="proveedores-table">
+                                <table class="data-table data-table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Subir Factura:</th>
+                                            <th>Categoría:</th>
+                                            <th>Proveedor:</th>
+                                            <th>Fecha Inicio:</th>
+                                            <th>Fecha Fin:</th>
+                                            <th>Nro Factura:</th>
+                                            <th>Captura:</th>
+                                            <th>Eliminar:</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbodyProveedoresAsignados">
+                                        <tr>
+                                            <td colspan="8" class="text-center text-muted">No hay proveedores asignados</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+{% endblock %}
+
+{% block modals %}
+<!-- Footer -->
+
+    </div>
+
+    <!-- Lightbox Gallery -->
+    <div class="lightbox-overlay" id="lightboxOverlay">
+        <div class="lightbox-container">
+            <button class="lightbox-download" id="lightboxDownload">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                    <polyline points="7,10 12,15 17,10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Descargar
+            </button>
+            <button class="lightbox-close" id="lightboxClose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15,18 9,12 15,6"/>
+                </svg>
+            </button>
+            <img class="lightbox-image" id="lightboxImage" src="" alt="Foto ampliada">
+            <button class="lightbox-nav lightbox-next" id="lightboxNext">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9,18 15,12 9,6"/>
+                </svg>
+            </button>
+            <div class="lightbox-info">
+                <span class="lightbox-counter">
+                    <span id="lightboxCurrent">1</span> / <span id="lightboxTotal">4</span>
+                </span>
+            </div>
+            <div class="lightbox-thumbnails" id="lightboxThumbnails">
+                <!-- Thumbnails se generan dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Centrado con Blur -->
+    <div class="toast-overlay" id="toastOverlay">
+        <div class="toast" id="toast">
+            <div class="toast-icon" id="toastIcon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                    <polyline points="22,4 12,14.01 9,11.01"/>
+                </svg>
+            </div>
+            <div class="toast-title" id="toastTitle">Guardado exitosamente</div>
+            <div class="toast-message" id="toastMessage">Los cambios se han guardado correctamente</div>
+            <div class="toast-actions">
+                <button class="btn btn-primary" id="toastClose">Aceptar</button>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/pages/sa-detalle-reclamo.js') }}"></script>
+{% endblock %}

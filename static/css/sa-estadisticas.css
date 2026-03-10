@@ -1,0 +1,116 @@
+.stats-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width: 1024px) { .stats-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .stats-cards-grid { grid-template-columns: 1fr; } }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border-left: 4px solid #e5e7eb;
+        }
+        .stat-card-primary { border-left-color: #001E61; }
+        .stat-card-warning { border-left-color: #FFA800; }
+        .stat-card-success { border-left-color: #06AB70; }
+        .stat-card-info { border-left-color: #004BEE; }
+
+        .stat-card-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            background: #f3f4f6; flex-shrink: 0;
+        }
+        .stat-card-icon svg { width: 24px; height: 24px; }
+        .stat-card-primary .stat-card-icon { background: #D7E3F9; color: #001E61; }
+        .stat-card-warning .stat-card-icon { background: #FFF3CD; color: #B45309; }
+        .stat-card-success .stat-card-icon { background: #DBF2D6; color: #166534; }
+        .stat-card-info .stat-card-icon { background: #D7E3F9; color: #004BEE; }
+
+        .stat-card-content { display: flex; flex-direction: column; }
+        .stat-card-label { font-size: 0.7rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat-card-value { font-size: 1.75rem; font-weight: 700; color: #111827; line-height: 1.2; }
+        .stat-card-percentage { font-size: 0.75rem; color: #9ca3af; }
+        .stat-card-unit { font-size: 0.8rem; color: #9ca3af; margin-top: -4px; }
+
+        .charts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
+        .charts-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        @media (max-width: 1024px) { .charts-grid, .charts-grid-3 { grid-template-columns: 1fr; } }
+
+        .chart-card {
+            background: #fff; border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .chart-card-header {
+            padding: 1rem 1.25rem 0.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .chart-card-header h3 { font-size: 0.8rem; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.05em; }
+        .chart-subtitle { font-size: 0.7rem; color: #9ca3af; }
+        .chart-card-body { padding: 0.75rem 1.25rem 1.25rem; height: 280px; position: relative; }
+
+        .chart-legend { display: flex; gap: 1rem; }
+        .legend-item { display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: #6b7280; }
+        .legend-color { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+        .legend-new { background: #001E61; }
+        .legend-closed { background: #06AB70; }
+
+        .tables-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
+        @media (max-width: 1024px) { .tables-grid { grid-template-columns: 1fr; } }
+
+        .table-card-sm {
+            background: #fff; border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: hidden;
+        }
+        .table-card-header {
+            padding: 1rem 1.25rem 0.5rem;
+        }
+        .table-card-header h3 { font-size: 0.8rem; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        .data-table-sm { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .data-table-sm th { padding: 0.5rem 1rem; text-align: left; font-weight: 600; color: #6b7280; border-bottom: 1px solid #e5e7eb; font-size: 0.7rem; text-transform: uppercase; }
+        .data-table-sm td { padding: 0.5rem 1rem; border-bottom: 1px solid #f3f4f6; color: #374151; }
+        .data-table-sm tbody tr:hover { background: #f9fafb; }
+
+        .link-reclamo { color: #004BEE; text-decoration: none; font-weight: 600; }
+        .link-reclamo:hover { text-decoration: underline; }
+
+        .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
+        .badge-warning { background: #fff8eb; color: #b45309; }
+        .badge-success { background: #ecfdf5; color: #047857; }
+        .badge-danger { background: #fef2f2; color: #b91c1c; }
+
+        .metrics-card {
+            background: #fff; border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            padding: 1.25rem; margin-bottom: 1.5rem;
+        }
+        .metrics-header h3 { font-size: 0.8rem; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
+        .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        @media (max-width: 1024px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        .metric-item { display: flex; flex-direction: column; gap: 0.35rem; }
+        .metric-label { font-size: 0.75rem; color: #6b7280; }
+        .metric-value { font-size: 1.25rem; font-weight: 700; color: #111827; }
+        .metric-bar { height: 6px; background: #f3f4f6; border-radius: 3px; overflow: hidden; }
+        .metric-bar-fill { height: 100%; background: #001E61; border-radius: 3px; transition: width 0.6s ease; }
+
+        .filtros-form { display: flex; gap: 0.75rem; align-items: flex-end; flex-wrap: wrap; }
+        .filter-label { font-size: 0.7rem; font-weight: 600; color: #6b7280; margin-bottom: 0.2rem; display: block; }
+        .form-select-sm { padding: 0.35rem 0.6rem; font-size: 0.8rem; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; color: #374151; }
+
+        .loading-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.8); display: flex;
+            align-items: center; justify-content: center; z-index: 1000;
+        }
+        .loading-overlay.hidden { display: none; }
+        .spinner { width: 40px; height: 40px; border: 3px solid #D2D2D2; border-top-color: #001E61; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
