@@ -867,9 +867,32 @@
 
 
   <!-- ============================================================
-       JAVASCRIPT — Animaciones IntersectionObserver
+       LIGHTBOX
+       ============================================================ -->
+  <div id="lightbox" style="
+    display:none; position:fixed; inset:0; z-index:9999;
+    background:rgba(0,0,0,0.92); cursor:zoom-out;
+    align-items:center; justify-content:center; padding:1.5rem;
+  " onclick="closeLightbox()">
+    <button onclick="closeLightbox()" style="
+      position:fixed; top:1rem; right:1.25rem;
+      background:rgba(255,255,255,0.15); border:none; color:white;
+      font-size:1.5rem; width:40px; height:40px; border-radius:50%;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      backdrop-filter:blur(8px); z-index:10000;
+    ">✕</button>
+    <img id="lightbox-img" src="" alt="" style="
+      max-width:94vw; max-height:92vh; border-radius:10px;
+      box-shadow:0 24px 80px rgba(0,0,0,0.6);
+      object-fit:contain; user-select:none;
+    " onclick="event.stopPropagation()">
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT — Animaciones IntersectionObserver + Lightbox
        ============================================================ -->
   <script>
+    /* Fade-in observer */
     (function () {
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -879,11 +902,37 @@
           }
         });
       }, { threshold: 0.08 });
-
       document.querySelectorAll('.fade-in').forEach(function (el) {
         observer.observe(el);
       });
     })();
+
+    /* Lightbox */
+    function openLightbox(src, alt) {
+      var lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-img').alt = alt || '';
+      lb.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    /* Aplicar a todas las imágenes de comparación */
+    document.querySelectorAll('.ad-img').forEach(function (img) {
+      img.style.cursor = 'zoom-in';
+      img.title = 'Click para ampliar';
+      img.addEventListener('click', function () {
+        openLightbox(img.src, img.alt);
+      });
+    });
   </script>
 
 </body>
