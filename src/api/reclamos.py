@@ -207,7 +207,7 @@ def get_reclamo_detalle(reclamo_id):
 
     except Exception as e:
         print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': 'Error al obtener detalle'}), 500
+        return jsonify({'ok': False, 'error': str(e)}), 500
     finally:
         if conn:
             conn.close()
