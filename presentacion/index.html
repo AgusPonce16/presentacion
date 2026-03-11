@@ -24,7 +24,7 @@
         <li><a href="#abms">Gestión</a></li>
         <li><a href="#plazas">Plazas</a></li>
         <li><a href="#roles">Roles</a></li>
-        <li><a href="#futuro">Próximos pasos</a></li>
+        <li><a href="#valor">El cambio</a></li>
       </ul>
     </nav>
   </header>
@@ -794,92 +794,118 @@
 
 
   <!-- ============================================================
-       HACIA DÓNDE PUEDE IR
+       EL VALOR DEL CAMBIO
        ============================================================ -->
-  <section id="futuro" style="background: var(--navy); color: white; padding: 5rem 2rem;">
+  <section id="valor" style="background: var(--navy); padding: 5rem 2rem;">
     <div class="section-inner">
-      <p class="section-label fade-in" style="color: var(--parana);">Próximos pasos</p>
-      <h2 class="section-title fade-in" style="color: white;">¿Hacia dónde puede crecer?</h2>
-      <p class="section-subtitle fade-in" style="color: rgba(255,255,255,0.65); margin-bottom: 3rem;">
-        La base está construida. Estas son las mejoras que agregarían más valor al sistema
-        y a la experiencia de propietarios, administradores y PILAY.
+      <p class="section-label fade-in" style="color: var(--parana);">¿Por qué importa?</p>
+      <h2 class="section-title fade-in" style="color: white;">El valor real del cambio</h2>
+      <p class="section-subtitle fade-in" style="color: rgba(255,255,255,0.65);">
+        No es solo un cambio de tecnología. Es lo que gana cada persona que usa el sistema todos los días.
       </p>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem;">
+      <!-- Bloque por persona -->
+      <div style="display:flex; flex-direction:column; gap:2rem; margin-bottom: 3.5rem;">
 
-        <div class="fade-in" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="font-size:1.5rem;">📲</div>
-          <h3 style="font-family:'Outfit',sans-serif; font-size:1rem; font-weight:700; color:white;">Notificaciones automáticas</h3>
-          <p style="font-size:0.875rem; color:rgba(255,255,255,0.6); line-height:1.55;">
-            Aviso al propietario por WhatsApp o email cuando su reclamo cambia de estado, recibe un mensaje o se asigna un proveedor — sin que tenga que entrar a revisar.
-          </p>
+        <!-- Propietario -->
+        <div class="fade-in" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-left: 4px solid var(--parana); border-radius:16px; padding:1.75rem 2rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+            <span style="font-size:1.5rem;">👤</span>
+            <h3 style="font-family:'Outfit',sans-serif; font-size:1.125rem; font-weight:700; color:white;">Para el Propietario</h3>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div>
+              <p style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#fca5a5; margin-bottom:0.5rem;">Antes</p>
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:0.4rem;">
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> Llamaba por teléfono para saber el estado de su reclamo</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> No sabía si alguien había leído su mensaje</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> Las fechas aparecían en formato confuso (2021-05-16)</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> El sistema no funcionaba bien en el celular</li>
+              </ul>
+            </div>
+            <div>
+              <p style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#86efac; margin-bottom:0.5rem;">Ahora</p>
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:0.4rem;">
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Ve el estado de cada reclamo en tiempo real</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Recibe respuestas por chat con historial completo</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Fechas en DD/MM/YYYY — claras y familiares</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Funciona perfecto desde el celular</li>
+              </ul>
+            </div>
+          </div>
         </div>
 
-        <div class="fade-in" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="font-size:1.5rem;">📱</div>
-          <h3 style="font-family:'Outfit',sans-serif; font-size:1rem; font-weight:700; color:white;">App móvil / PWA</h3>
-          <p style="font-size:0.875rem; color:rgba(255,255,255,0.6); line-height:1.55;">
-            Convertir el sistema en una Progressive Web App instalable en el celular — icono en el home, notificaciones push y acceso sin browser. Sin desarrollar una app nativa.
-          </p>
+        <!-- Administrador -->
+        <div class="fade-in" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-left: 4px solid var(--rosario); border-radius:16px; padding:1.75rem 2rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+            <span style="font-size:1.5rem;">🛠️</span>
+            <h3 style="font-family:'Outfit',sans-serif; font-size:1.125rem; font-weight:700; color:white;">Para el Administrador</h3>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div>
+              <p style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#fca5a5; margin-bottom:0.5rem;">Antes</p>
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:0.4rem;">
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> Veía todos los reclamos de todas las plazas mezclados</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> Sin filtros útiles — tenía que recorrer todo el listado</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> Para exportar, copiaba la tabla manualmente</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> Sin confirmaciones — errores accidentales frecuentes</li>
+              </ul>
+            </div>
+            <div>
+              <p style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#86efac; margin-bottom:0.5rem;">Ahora</p>
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:0.4rem;">
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Solo ve los reclamos de su grupo y su plaza</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Filtros por estado, edificio, prioridad y año</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Descarga a Excel con un click — solo lo filtrado</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Confirmaciones antes de cada acción importante</li>
+              </ul>
+            </div>
+          </div>
         </div>
 
-        <div class="fade-in" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="font-size:1.5rem;">🔗</div>
-          <h3 style="font-family:'Outfit',sans-serif; font-size:1rem; font-weight:700; color:white;">QR por unidad</h3>
-          <p style="font-size:0.875rem; color:rgba(255,255,255,0.6); line-height:1.55;">
-            Código QR en la puerta de cada departamento. El propietario lo escanea con el celular y entra directo a sus reclamos — sin recordar usuario ni contraseña.
-          </p>
-        </div>
-
-        <div class="fade-in" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="font-size:1.5rem;">✍️</div>
-          <h3 style="font-family:'Outfit',sans-serif; font-size:1rem; font-weight:700; color:white;">Firma digital del relevamiento</h3>
-          <p style="font-size:0.875rem; color:rgba(255,255,255,0.6); line-height:1.55;">
-            Al completar el checklist de entrega, el propietario firma digitalmente desde el celular. El documento queda guardado en el sistema — sin papel, sin escaneos.
-          </p>
-        </div>
-
-        <div class="fade-in" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="font-size:1.5rem;">⭐</div>
-          <h3 style="font-family:'Outfit',sans-serif; font-size:1rem; font-weight:700; color:white;">Encuesta de satisfacción</h3>
-          <p style="font-size:0.875rem; color:rgba(255,255,255,0.6); line-height:1.55;">
-            Cuando un reclamo se cierra, el propietario recibe automáticamente una encuesta corta. Los resultados se suman al dashboard de estadísticas para medir calidad de atención.
-          </p>
-        </div>
-
-        <div class="fade-in" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="font-size:1.5rem;">📅</div>
-          <h3 style="font-family:'Outfit',sans-serif; font-size:1rem; font-weight:700; color:white;">Agenda de visitas de proveedor</h3>
-          <p style="font-size:0.875rem; color:rgba(255,255,255,0.6); line-height:1.55;">
-            Cuando se asigna un proveedor a un reclamo, el sistema propone fechas de visita. El propietario confirma desde su portal — el proveedor recibe la confirmación automáticamente.
-          </p>
-        </div>
-
-        <div class="fade-in" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="font-size:1.5rem;">🔌</div>
-          <h3 style="font-family:'Outfit',sans-serif; font-size:1rem; font-weight:700; color:white;">Integración con sistema PILAY</h3>
-          <p style="font-size:0.875rem; color:rgba(255,255,255,0.6); line-height:1.55;">
-            Conectar el sistema post-entrega con la base de datos comercial de PILAY para importar automáticamente propietarios, unidades y fechas de entrega — sin carga manual.
-          </p>
-        </div>
-
-        <div class="fade-in" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="font-size:1.5rem;">📊</div>
-          <h3 style="font-family:'Outfit',sans-serif; font-size:1rem; font-weight:700; color:white;">Reportes automáticos por correo</h3>
-          <p style="font-size:0.875rem; color:rgba(255,255,255,0.6); line-height:1.55;">
-            Resumen semanal o mensual enviado automáticamente a gerencia: reclamos abiertos, tiempo de resolución promedio, proveedores más utilizados y edificios con más incidencias.
-          </p>
-        </div>
-
-        <div class="fade-in" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="font-size:1.5rem;">🗺️</div>
-          <h3 style="font-family:'Outfit',sans-serif; font-size:1rem; font-weight:700; color:white;">Mapa de reclamos por edificio</h3>
-          <p style="font-size:0.875rem; color:rgba(255,255,255,0.6); line-height:1.55;">
-            Vista visual del plano del edificio con puntos de calor donde se concentran los reclamos. Ayuda a detectar problemas estructurales o de construcción por zona o piso.
-          </p>
+        <!-- Super Admin / Gerencia -->
+        <div class="fade-in" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-left: 4px solid var(--santa-fe); border-radius:16px; padding:1.75rem 2rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+            <span style="font-size:1.5rem;">⚙️</span>
+            <h3 style="font-family:'Outfit',sans-serif; font-size:1.125rem; font-weight:700; color:white;">Para el Super Admin y Gerencia</h3>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div>
+              <p style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#fca5a5; margin-bottom:0.5rem;">Antes</p>
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:0.4rem;">
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> Dashboard con 6 bloques que decían "Otro reporte" vacíos</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> Para cargar usuarios había que ir directo a la base de datos</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> Los catálogos eran código PHP — cambiarlos requería un programador</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.5); display:flex; gap:0.5rem;"><span style="color:#f87171;">✗</span> Sin registro de quién hizo qué ni cuándo</li>
+              </ul>
+            </div>
+            <div>
+              <p style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#86efac; margin-bottom:0.5rem;">Ahora</p>
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:0.4rem;">
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Dashboard real con gráficos, KPIs y filtros por plaza</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Alta individual o carga masiva de usuarios desde Excel</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Catálogos gestionables desde el panel — sin tocar código</li>
+                <li style="font-size:0.875rem; color:rgba(255,255,255,0.75); display:flex; gap:0.5rem;"><span style="color:#4ade80;">✓</span> Auditoría completa: usuario, fecha y acción en cada cambio</li>
+              </ul>
+            </div>
+          </div>
         </div>
 
       </div>
+
+      <!-- Frase de cierre -->
+      <div class="fade-in" style="text-align:center; padding: 2.5rem 1.5rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px;">
+        <p style="font-family:'Outfit',sans-serif; font-size:clamp(1.125rem, 2.5vw, 1.5rem); font-weight:700; color:white; line-height:1.4; max-width:720px; margin:0 auto 1rem;">
+          "El sistema anterior resolvía el presente.<br>
+          <span style="color:var(--parana);">El nuevo está construido para crecer.</span>"
+        </p>
+        <p style="font-size:0.875rem; color:rgba(255,255,255,0.45); max-width:560px; margin:0 auto;">
+          Base de datos por plaza, roles definidos, auditoría completa, código modular —
+          cada decisión técnica fue pensada para que el sistema pueda escalar
+          a más plazas, más usuarios y más funcionalidades sin reescribirse.
+        </p>
+      </div>
+
     </div>
   </section>
 
