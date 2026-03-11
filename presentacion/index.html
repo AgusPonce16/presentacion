@@ -81,32 +81,23 @@
             <tr>
               <td>Tecnología</td>
               <td class="td-old">PHP sin estructura, archivos .php sueltos</td>
-              <td class="td-new">Flask + Blueprints modulares, código organizado</td>
+              <td class="td-new">Python + bloques modulares, código organizado</td>
             </tr>
             <tr>
-              <td>Plazas</td>
-              <td class="td-old">Solo Paraná (rosario.php, santafe.php por separado)</td>
-              <td class="td-new">4 plazas unificadas, una sola plataforma</td>
-            </tr>
             <tr>
               <td>Control de acceso</td>
               <td class="td-old">Sin roles definidos</td>
-              <td class="td-new">Propietario / Admin / Super Admin diferenciados</td>
+              <td class="td-new">Usuario / Admin / Super Admin diferenciados</td>
             </tr>
             <tr>
               <td>Diseño</td>
-              <td class="td-old">Solo desktop, layout roto en mobile</td>
-              <td class="td-new">Responsive completo — mobile, tablet y desktop</td>
-            </tr>
-            <tr>
-              <td>Seguridad</td>
-              <td class="td-old">Sin rate limiting, sin connection pooling</td>
-              <td class="td-new">Rate limiting + connection pooling por plaza</td>
+              <td class="td-old">Solo PC, diseño roto en celular</td>
+              <td class="td-new">Responsive completo — celular, tablet y PC</td>
             </tr>
             <tr>
               <td>Diálogos</td>
-              <td class="td-old">Alert/confirm genéricos del browser ("localhost dice...")</td>
-              <td class="td-new">Modales propios con feedback claro y botones</td>
+              <td class="td-old">Alertas/confirmar genéricos del navegador</td>
+              <td class="td-new">Alertas con feedback claro y botones</td>
             </tr>
             <tr>
               <td>Fechas</td>
@@ -115,28 +106,38 @@
             </tr>
             <tr>
               <td>Gestión de usuarios</td>
-              <td class="td-old">Manual directo en BD, sin interfaz</td>
-              <td class="td-new">ABM + carga masiva desde Excel con previsualización</td>
+              <td class="td-old">Manual directo en Base de datos, sin interfaz</td>
+              <td class="td-new">Altas, bajas y modificaciones + carga masiva desde Excel con previsualización</td>
             </tr>
             <tr>
               <td>Catálogos</td>
-              <td class="td-old">Hardcodeados en el código PHP</td>
-              <td class="td-new">LRSI: 194 combinaciones válidas gestionables</td>
+              <td class="td-old">Definidos una sola vez en en el código PHP</td>
+              <td class="td-new">Combinaciones válidas gestionables (lugar,sector,item,rubro)</td>
             </tr>
             <tr>
               <td>Estadísticas</td>
-              <td class="td-old">Bloques de color vacíos ("Otro reporte")</td>
+              <td class="td-old">Bloques de color vacíos (No funcionaba)</td>
               <td class="td-new">Dashboard real con gráficos y filtros por plaza</td>
             </tr>
             <tr>
               <td>Errores al usuario</td>
-              <td class="td-old">Mensajes técnicos / trazas SQL expuestas</td>
+              <td class="td-old">Mensajes técnicos / consultas de base de datos expuestas</td>
               <td class="td-new">Mensajes claros, sin información técnica interna</td>
             </tr>
             <tr>
               <td>URLs</td>
               <td class="td-old">pilaypostentrega.com/rosario/historial.php</td>
               <td class="td-new">/user/mis-reclamos — limpias y semánticas</td>
+            </tr>
+            <tr>
+              <td>Seguridad</td>
+              <td class="td-old">Vulnerable a fuerza bruta</td>
+              <td class="td-new">Limite, intentos por IP</td>
+            </tr>
+            <tr>
+              <td>Identidad visual</td>
+              <td class="td-old">Sin identidad visual, fondo blanco vacío</td>
+              <td class="td-new">Colores de identidad por plaza, diseño moderno y profesional</td>
             </tr>
           </tbody>
         </table>
@@ -217,7 +218,7 @@
                 <div class="ad-annotations">
                   <span class="ad-annotation">Sin identificación de plaza — mismo login para todas</span>
                   <span class="ad-annotation">Sin feedback de error diferenciado (usuario incorrecto vs. plaza incorrecta)</span>
-                  <span class="ad-annotation">Sin rate limiting — vulnerable a fuerza bruta</span>
+                  <span class="ad-annotation">Sin limite — vulnerable a fuerza bruta</span>
                 </div>
               </div>
             </div>
@@ -258,10 +259,10 @@
               <div class="ad-card-body">
                 <img src="../post-viejo/admins (4).png" alt="Lista reclamos usuario anterior" class="ad-img">
                 <div class="ad-annotations">
-                  <span class="ad-annotation">URL con .php visible: /rosario/historial.php</span>
+                  <span class="ad-annotation">URL visible: /rosario/historial.php</span>
                   <span class="ad-annotation">Sin filtros, sin prioridad, sin paginación útil</span>
                   <span class="ad-annotation">Sin indicador visual de mensajes no leídos</span>
-                  <span class="ad-annotation">Sin estado de carga — tabla aparece vacía sin feedback</span>
+                  <span class="ad-annotation">Sin estado de carga — tabla aparece vacía</span>
                 </div>
               </div>
             </div>
@@ -282,7 +283,7 @@
                   <span class="ad-improvement">URL limpia: /user/mis-reclamos</span>
                   <span class="ad-improvement">Chips de estado con colores + badge de mensajes no leídos</span>
                   <span class="ad-improvement">Empty state informativo cuando no hay reclamos</span>
-                  <span class="ad-improvement">Responsive — funciona en celular sin layout roto</span>
+                  <span class="ad-improvement">Responsive — funciona en celular</span>
                 </div>
               </div>
             </div>
@@ -303,9 +304,9 @@
               <div class="ad-card-body">
                 <img src="../post-viejo/admins (3).png" alt="Nuevo reclamo anterior" class="ad-img">
                 <div class="ad-annotations">
-                  <span class="ad-annotation">Selects habilitados pero mostrando "Debe seleccionar el paso anterior"</span>
-                  <span class="ad-annotation">Sin lógica LRSI — cualquier combinación era válida</span>
-                  <span class="ad-annotation">Wizard en 3 pasos (1. Reclamo / 2. Fotos / 3. Finalizar) pero sin validación visual</span>
+                  <span class="ad-annotation">Seleccion habilitada pero mostrando "Debe seleccionar el paso anterior"</span>
+                  <span class="ad-annotation">Sin lógica — cualquier combinación era válida</span>
+                  <span class="ad-annotation">Sin validación visual</span>
                 </div>
               </div>
             </div>
@@ -313,7 +314,7 @@
             <div class="ad-card ad-card--new">
               <div class="ad-card-header">
                 <span class="ad-badge">Ahora</span>
-                <span class="ad-card-title">Cascada LRSI: 194 combinaciones válidas</span>
+                <span class="ad-card-title">Cascada combinaciones válidas</span>
               </div>
               <div class="ad-card-body">
                 <!-- REEMPLAZAR: <img src="img/nuevo-reclamo.png" alt="Nuevo reclamo nuevo" class="ad-img"> -->
@@ -347,7 +348,7 @@
               <div class="ad-card-body">
                 <img src="../post-viejo/admins (1).png" alt="Detalle reclamo anterior" class="ad-img">
                 <div class="ad-annotations">
-                  <span class="ad-annotation">Layout sin estructura clara — datos, fotos y chat mezclados</span>
+                  <span class="ad-annotation">Diseño sin estructura clara — datos, fotos y chat mezclados</span>
                   <span class="ad-annotation">Sin indicación de quién leyó el mensaje</span>
                   <span class="ad-annotation">Las fechas aparecen en formato técnico (2021-05-16)</span>
                 </div>
@@ -391,10 +392,9 @@
               <div class="ad-card-body">
                 <img src="../post-viejo/admins (6).png" alt="Lista admin anterior" class="ad-img">
                 <div class="ad-annotations">
-                  <span class="ad-annotation">Filtros como radio buttons — poco espacio, difícil de usar</span>
+                  <span class="ad-annotation">Filtros con poco espacio, difícil de usar</span>
                   <span class="ad-annotation">Filtros "Mensaje S/L" e "Informe S/L" sin funcionalidad real</span>
-                  <span class="ad-annotation">Sin sorting, sin paginación server-side</span>
-                  <span class="ad-annotation">Sin filtro por año ni por edificio específico</span>
+                  <span class="ad-annotation">Sin filtro por año automatico ni por edificio específico</span>
                 </div>
               </div>
             </div>
@@ -402,7 +402,7 @@
             <div class="ad-card ad-card--new">
               <div class="ad-card-header">
                 <span class="ad-badge">Ahora</span>
-                <span class="ad-card-title">Panel completo con filtros, sorting y export</span>
+                <span class="ad-card-title">Panel completo con filtros</span>
               </div>
               <div class="ad-card-body">
                 <!-- REEMPLAZAR: <img src="img/admin-lista.png" alt="Lista admin nuevo" class="ad-img"> -->
@@ -412,10 +412,10 @@
                   <code>img/admin-lista.png</code>
                 </div>
                 <div class="ad-improvements">
-                  <span class="ad-improvement">Filtros por estado, prioridad, edificio y año (dinámico desde 2014)</span>
-                  <span class="ad-improvement">Sorting client-side con flechas en cada columna</span>
+                  <span class="ad-improvement">Filtros por estado, prioridad, edificio y año (automatico desde 2014)</span>
+                  <span class="ad-improvement">Acomodar reclamos con flechas en cada columna</span>
                   <span class="ad-improvement">Export a Excel de todos los registros filtrados</span>
-                  <span class="ad-improvement">Admin ve solo su grupo — Super Admin ve todo</span>
+                  <span class="ad-improvement">Admin ve solo los reclamos de su grupo — Super Admin ve todo</span>
                 </div>
               </div>
             </div>
@@ -437,7 +437,7 @@
                 <img src="../post-viejo/superadmin (4).png" alt="Detalle superadmin anterior" class="ad-img">
                 <div class="ad-annotations">
                   <span class="ad-annotation">Secciones con colores de fondo distintos sin jerarquía clara</span>
-                  <span class="ad-annotation">Botón "Derivar" sin confirmación — acción irreversible sin modal</span>
+                  <span class="ad-annotation">Botón "Derivar" sin confirmación — acción irreversible</span>
                   <span class="ad-annotation">Certificación en el mismo panel que el chat, información mezclada</span>
                 </div>
               </div>
@@ -457,7 +457,7 @@
                 </div>
                 <div class="ad-improvements">
                   <span class="ad-improvement">Acciones agrupadas: estado, prioridad, garantía, derivación y certificación</span>
-                  <span class="ad-improvement">Modales de confirmación propios — sin alert/confirm del browser</span>
+                  <span class="ad-improvement">Alertas de confirmación propios — sin alertas/confirmar del navegador</span>
                   <span class="ad-improvement">Proveedores asignados visibles con fecha de inicio/cierre</span>
                   <span class="ad-improvement">Papelera con motivo de eliminación trazable</span>
                 </div>
@@ -481,7 +481,6 @@
                 <img src="../post-viejo/superadmin (1).png" alt="Estadísticas anteriores" class="ad-img">
                 <div class="ad-annotations">
                   <span class="ad-annotation">6 de los 6 reportes dicen literalmente "Otro reporte" — sin datos reales</span>
-                  <span class="ad-annotation">Resumen del mes con bug visual: texto concatenado sin separación</span>
                   <span class="ad-annotation">Sin gráficos, sin filtros, sin exportación</span>
                 </div>
               </div>
@@ -500,7 +499,7 @@
                   <code>img/estadisticas.png</code>
                 </div>
                 <div class="ad-improvements">
-                  <span class="ad-improvement">Gráficos Chart.js: por estado, prioridad, rubro y evolución histórica</span>
+                  <span class="ad-improvement">Gráficos: por estado, prioridad, rubro y evolución histórica</span>
                   <span class="ad-improvement">Filtros por plaza, edificio, año y estado</span>
                   <span class="ad-improvement">KPIs con números reales: abiertos, cerrados, garantía activa</span>
                 </div>
@@ -524,7 +523,7 @@
                 <img src="../post-viejo/superadmin (6).png" alt="Proveedores anteriores" class="ad-img">
                 <div class="ad-annotations">
                   <span class="ad-annotation">Crear categoría y crear proveedor en el mismo formulario plano</span>
-                  <span class="ad-annotation">Listado sin edición inline — solo "Editar" sin confirmación</span>
+                  <span class="ad-annotation">Listado sin edición — solo "Editar" sin confirmación</span>
                   <span class="ad-annotation">Sin vinculación visible al reclamo desde esta pantalla</span>
                 </div>
               </div>
@@ -533,7 +532,7 @@
             <div class="ad-card ad-card--new">
               <div class="ad-card-header">
                 <span class="ad-badge">Ahora</span>
-                <span class="ad-card-title">ABM de categorías y proveedores separados</span>
+                <span class="ad-card-title">ABM (Alta, Baja, Modificación) de categorías y proveedores separados</span>
               </div>
               <div class="ad-card-body">
                 <!-- REEMPLAZAR: <img src="img/proveedores.png" alt="Proveedores nuevos" class="ad-img"> -->
@@ -544,8 +543,8 @@
                 </div>
                 <div class="ad-improvements">
                   <span class="ad-improvement">ABM completo: crear, editar y eliminar categorías y proveedores</span>
-                  <span class="ad-improvement">Asignación a reclamos via boleta_proveedor con fecha inicio/cierre</span>
-                  <span class="ad-improvement">Modales de confirmación para acciones destructivas</span>
+                  <span class="ad-improvement">Asignación a reclamos con fecha inicio/cierre</span>
+                  <span class="ad-improvement">Alertas de confirmación para acciones destructivas</span>
                 </div>
               </div>
             </div>
@@ -570,11 +569,7 @@
       </p>
 
       <div class="features-grid">
-        <div class="feature-card fade-in">
-          <div class="feature-icon">🏙️</div>
-          <h3>Multi-plaza unificada</h3>
-          <p>Una sola plataforma para Paraná, Santa Fe, Rosario y Córdoba. Cada plaza tiene su base de datos independiente, accedida con el header X-Plaza.</p>
-        </div>
+
         <div class="feature-card fade-in">
           <div class="feature-icon">📊</div>
           <h3>Carga masiva Excel</h3>
@@ -583,7 +578,7 @@
         <div class="feature-card fade-in">
           <div class="feature-icon">🗂️</div>
           <h3>Catálogo LRSI gestionable</h3>
-          <p>194 combinaciones Lugar → Rubro → Sector → Item cargadas desde una tabla de combos. El Super Admin puede agregar o asociar entradas sin modificar código.</p>
+          <p><Canvas></Canvas>ombinaciones Lugar → Rubro → Sector → Item cargadas desde una tabla de combos. El Super Admin puede agregar o asociar entradas sin modificar código.</p>
         </div>
         <div class="feature-card fade-in">
           <div class="feature-icon">🏢</div>
@@ -601,19 +596,14 @@
           <p>Fotos y documentos vinculados directamente al reclamo en la tabla archivos. Descargables desde el detalle, con gestión de eliminación.</p>
         </div>
         <div class="feature-card fade-in">
-          <div class="feature-icon">🔐</div>
-          <h3>Rate limiting y connection pooling</h3>
-          <p>Protección contra ataques de fuerza bruta (10 req/min en login). Conexiones a BD via pool por plaza — más eficiente y seguro.</p>
-        </div>
-        <div class="feature-card fade-in">
           <div class="feature-icon">🗑️</div>
           <h3>Papelera con trazabilidad</h3>
           <p>Los reclamos eliminados van a papelera con motivo y usuario. Se pueden restaurar. El historial de eliminaciones es auditable.</p>
         </div>
         <div class="feature-card fade-in">
           <div class="feature-icon">📱</div>
-          <h3>Diseño responsive completo</h3>
-          <p>Menú hamburguesa en mobile, navbar adaptable, tablas con scroll horizontal. El sistema funciona en celular sin romper el layout.</p>
+          <h3>Diseño completo</h3>
+          <p>Menu adaptable, tablas con scroll horizontal. El sistema funciona en celular sin romper el diseño.</p>
         </div>
       </div>
     </div>
@@ -634,22 +624,22 @@
         <div class="plaza-card plaza-card--parana fade-in">
           <div class="plaza-code">PAR</div>
           <div class="plaza-city">Paraná</div>
-          <div class="plaza-db">parana_test / s9000143_prn</div>
+          
         </div>
         <div class="plaza-card plaza-card--santa-fe fade-in">
           <div class="plaza-code">STA</div>
           <div class="plaza-city">Santa Fe</div>
-          <div class="plaza-db">s9000143_sfn</div>
+          
         </div>
         <div class="plaza-card plaza-card--rosario fade-in">
           <div class="plaza-code">ROS</div>
           <div class="plaza-city">Rosario</div>
-          <div class="plaza-db">s9000143_rn</div>
+          
         </div>
         <div class="plaza-card plaza-card--cordoba fade-in">
           <div class="plaza-code">CBA</div>
           <div class="plaza-city">Córdoba</div>
-          <div class="plaza-db">s9000143_con</div>
+          
         </div>
       </div>
     </div>
