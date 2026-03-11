@@ -10,7 +10,7 @@ function formatFecha(fecha) {
     if (!fecha) return '-';
     const parts = fecha.toString().split('T')[0].split('-');
     if (parts.length !== 3) return fecha;
-    return `${parts[0]}/${parts[1]}/${parts[2]}`;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
 // ==========================================

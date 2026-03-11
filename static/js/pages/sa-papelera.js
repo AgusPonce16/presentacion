@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var currentReclamoId = null;
     var allReclamos = [];
 
-    function formatFecha(f) { if (!f) return '-'; var s = f.toString().split('T')[0].split('-'); return s.length === 3 ? s[0] + '/' + s[1] + '/' + s[2] : f; }
+    function formatFecha(f) { if (!f) return '-'; var s = f.toString().split('T')[0].split('-'); return s.length === 3 ? s[2] + '/' + s[1] + '/' + s[0] : f; }
 
     var estadosData = [];
     function getEstadoInfo(estadoId, fechaCreacion) {
@@ -70,7 +70,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function renderTable(reclamos) {
-        if (!reclamos || !reclamos.length) { tbody.innerHTML = '<tr><td colspan="9" class="text-center text-muted">No hay reclamos en papelera</td></tr>'; return; }
+        if (!reclamos || !reclamos.length) {
+            tbody.innerHTML = '<tr><td colspan="9" class="empty-state-row"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><br>No se encontraron reclamos con los filtros aplicados.</td></tr>';
+            return;
+        }
         tbody.innerHTML = reclamos.map(function(r) {
             var est = getEstadoInfo(r.pro_estado);
             var cert = r.pro_certi ? '<span class="cert-badge cert-si">Certificado</span>' : '<span class="cert-badge cert-no">No certificado</span>';

@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
             function formatFecha(f) {
                 if (!f) return '-';
                 var s = f.toString().split('T')[0].split('-');
-                return s.length === 3 ? s[0] + '/' + s[1] + '/' + s[2] : f;
+                return s.length === 3 ? s[2] + '/' + s[1] + '/' + s[0] : f;
             }
 
             var estadosData = [];
@@ -199,7 +199,10 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             function renderTable(reclamos) {
-                if (!reclamos || !reclamos.length) { tbody.innerHTML = '<tr><td colspan="13" class="text-center text-muted">No se encontraron reclamos</td></tr>'; return; }
+                if (!reclamos || !reclamos.length) {
+                    tbody.innerHTML = '<tr><td colspan="13" class="empty-state-row"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><br>No se encontraron reclamos con los filtros aplicados.</td></tr>';
+                    return;
+                }
                 tbody.innerHTML = reclamos.map(function(r) {
                     var est = getEstadoInfo(r.pro_estado);
                     var desc = [r.rubro_nombre, r.sector_nombre, r.item_nombre].filter(Boolean).join(' / ');
@@ -234,12 +237,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
             }
 
+            function limpiarFiltros() {
+                document.querySelector('input[name="filtroEstado"][value="todos"]').checked = true;
+                selectAnio.value = '';
+                inputBuscar.value = '';
+                currentPage = 1;
+                cargarReclamos();
+            }
+
             // Filter listeners
             document.querySelectorAll('input[name="filtroEstado"]').forEach(function(r) { r.addEventListener('change', function() { currentPage = 1; cargarReclamos(); }); });
             selectMostrar.addEventListener('change', function() { currentPage = 1; renderTablePage(); });
             selectAnio.addEventListener('change', function() { currentPage = 1; cargarReclamos(); });
             var searchTimeout;
             inputBuscar.addEventListener('input', function() { clearTimeout(searchTimeout); searchTimeout = setTimeout(function() { currentPage = 1; cargarReclamos(); }, 500); });
+            var btnLimpiarFiltros = document.getElementById('btnLimpiarFiltros');
+            if (btnLimpiarFiltros) btnLimpiarFiltros.addEventListener('click', limpiarFiltros);
 
             // Toast
             function showToast(title, message, type) {

@@ -145,7 +145,7 @@ body {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #001E61, var(--primary), #004BEE, #93D388, var(--primary));
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary), #004BEE, #93D388, var(--primary));
     background-size: 300% 100%;
     animation: gradientMove 5s ease-in-out infinite;
 }
@@ -303,7 +303,7 @@ body {
 
 .form-input:focus {
     outline: none;
-    border-color: #001E61;
+    border-color: var(--primary-dark);
     box-shadow: 0 0 0 3px rgba(0, 30, 97, 0.1);
 }
 

@@ -1655,3 +1655,12 @@ body {
 .gap-1 { gap: 0.5rem; }
 .gap-2 { gap: 1rem; }
 .gap-3 { gap: 1.5rem; }
+
+.footer {
+    background: #fff;
+    border-top: 1px solid #D2D2D2;
+    padding: 0.875rem 1.5rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: #8B8B8B;
+}

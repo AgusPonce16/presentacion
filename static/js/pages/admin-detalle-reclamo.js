@@ -11,7 +11,7 @@
 
             var estadosData = [];
 
-            function formatFecha(f) { if (!f) return '-'; var s = f.toString().split('T')[0].split('-'); return s.length === 3 ? s[0] + '/' + s[1] + '/' + s[2] : f; }
+            function formatFecha(f) { if (!f) return '-'; var s = f.toString().split('T')[0].split('-'); return s.length === 3 ? s[2] + '/' + s[1] + '/' + s[0] : f; }
 
             function cargarDetalle() {
                 fetch('/api/reclamos/' + reclamoId).then(function(r) { return r.json(); }).then(function(data) {
@@ -351,6 +351,10 @@
 
             // Guardar config via API
             document.getElementById('btnGuardarConfig').addEventListener('click', function() {
+                var btn = this;
+                btn.disabled = true;
+                var originalText = btn.textContent;
+                btn.innerHTML = '<span class="btn-spinner"></span> Guardando...';
                 var eMap = {};
                 estadosData.filter(function(e) { return !e.est_calculado; }).forEach(function(e) { eMap[e.est_valor] = e.est_id; });
                 var pVal = document.getElementById('selectPrioridad').value;
@@ -360,18 +364,24 @@
                 if (selectEstado.value === 'cerrado') body.motivo_cierre = document.getElementById('textMotivoCierre').value;
                 fetch('/api/admin/reclamos/' + reclamoId + '/config', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
                 .then(function(r) { return r.json(); }).then(function(d) { if (d.ok) showToast('Configuracion Guardada', 'Los cambios se han guardado correctamente.', 'success'); else showToast('Error', d.error || 'Error', 'error'); })
-                .catch(function() { showToast('Error', 'Error de conexion', 'error'); });
+                .catch(function() { showToast('Error', 'Error de conexion', 'error'); })
+                .finally(function() { btn.disabled = false; btn.textContent = originalText; });
             });
 
             // Enviar mensaje via API
             document.getElementById('btnEnviarMensaje').addEventListener('click', function() {
+                var btn = this;
                 var msg = document.getElementById('textMensaje').value.trim();
                 if (!msg) { showToast('Campo requerido', 'Escriba un mensaje', 'warning'); return; }
+                btn.disabled = true;
+                var originalText = btn.textContent;
+                btn.innerHTML = '<span class="btn-spinner"></span> Enviando...';
                 fetch('/api/reclamos/' + reclamoId + '/mensaje', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mensaje: msg, user: session.user }) })
                 .then(function(r) { return r.json(); }).then(function(d) {
                     if (d.ok) { document.getElementById('textMensaje').value = ''; document.getElementById('charCount').textContent = '0'; showToast('Mensaje Enviado', 'Tu mensaje ha sido enviado correctamente.', 'success'); cargarDetalle(); }
                     else showToast('Error', d.error || 'Error', 'error');
-                }).catch(function() { showToast('Error', 'Error de conexion', 'error'); });
+                }).catch(function() { showToast('Error', 'Error de conexion', 'error'); })
+                .finally(function() { btn.disabled = false; btn.textContent = originalText; });
             });
 
             // Aceptar reclamo

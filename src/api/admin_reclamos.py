@@ -10,7 +10,7 @@ POST /api/admin/reclamos/<id>/aceptar
 POST /api/admin/reclamos/<id>/reasignar
 PUT  /api/admin/reclamos/<id>/certificacion
 """
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, current_app
 from src.database.connection import get_db_for_request, require_plaza
 
 admin_reclamos_bp = Blueprint('admin_reclamos', __name__, url_prefix='/api/admin/reclamos')
@@ -248,8 +248,8 @@ def get_admin_reclamos():
             'anios': anios
         })
     except Exception as e:
-        print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -290,8 +290,8 @@ def get_papelera():
             reclamos = cursor.fetchall()
         return jsonify({'ok': True, 'reclamos': reclamos})
     except Exception as e:
-        print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -318,8 +318,8 @@ def eliminar_reclamo(reclamo_id):
             conn.commit()
         return jsonify({'ok': True, 'mensaje': 'Reclamo enviado a papelera'})
     except Exception as e:
-        print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -336,8 +336,8 @@ def restaurar_reclamo(reclamo_id):
             conn.commit()
         return jsonify({'ok': True, 'mensaje': 'Reclamo restaurado'})
     except Exception as e:
-        print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -388,8 +388,8 @@ def update_reclamo_config(reclamo_id):
 
         return jsonify({'ok': True, 'mensaje': 'Configuración actualizada'})
     except Exception as e:
-        print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -415,8 +415,8 @@ def derivar_reclamo(reclamo_id):
             conn.commit()
         return jsonify({'ok': True, 'mensaje': 'Reclamo derivado'})
     except Exception as e:
-        print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -444,8 +444,8 @@ def aceptar_reclamo(reclamo_id):
             conn.commit()
         return jsonify({'ok': True, 'mensaje': 'Reclamo aceptado'})
     except Exception as e:
-        print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -472,8 +472,8 @@ def reasignar_reclamo(reclamo_id):
             conn.commit()
         return jsonify({'ok': True, 'mensaje': 'Reclamo reasignado'})
     except Exception as e:
-        print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -496,8 +496,8 @@ def update_certificacion(reclamo_id):
             conn.commit()
         return jsonify({'ok': True, 'mensaje': 'Certificación actualizada'})
     except Exception as e:
-        print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()

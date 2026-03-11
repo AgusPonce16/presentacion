@@ -44,8 +44,8 @@ def listar_usuarios():
             usuarios = cursor.fetchall()
         return jsonify({'ok': True, 'usuarios': usuarios})
     except Exception as e:
-        print(f"[ERROR listar_usuarios] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -114,7 +114,7 @@ def crear_usuario():
         return jsonify({'ok': True, 'mensaje': 'Usuario creado correctamente', 'id': usuario_id})
 
     except Exception as e:
-        print(f"[ERROR] {e}")
+        current_app.logger.error(f"[ERROR] {e}")
         return jsonify({'ok': False, 'error': 'Error al crear usuario'}), 500
     finally:
         if conn:
@@ -196,7 +196,7 @@ def crear_usuarios_bulk():
         })
 
     except Exception as e:
-        print(f"[ERROR] {e}")
+        current_app.logger.error(f"[ERROR] {e}")
         return jsonify({'ok': False, 'error': 'Error al insertar usuarios'}), 500
     finally:
         if conn:
@@ -259,7 +259,7 @@ def editar_usuario(usuario_id):
         return jsonify({'ok': True, 'mensaje': 'Usuario actualizado correctamente'})
 
     except Exception as e:
-        print(f"[ERROR editar_usuario] {e}")
+        current_app.logger.error(f"[ERROR] {e}")
         return jsonify({'ok': False, 'error': 'Error al actualizar usuario'}), 500
     finally:
         if conn:
@@ -308,8 +308,8 @@ def buscar_usuarios_checklist():
                     results.append({'found': False, 'adm_user': username, 'adm_nombre': '', 'adm_checklist': None})
         return jsonify({'ok': True, 'results': results})
     except Exception as e:
-        print(f"[ERROR buscar_usuarios_checklist] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -358,8 +358,8 @@ def subir_checklist():
             'resultados': resultados
         })
     except Exception as e:
-        print(f"[ERROR subir_checklist] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()

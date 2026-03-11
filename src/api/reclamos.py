@@ -54,7 +54,7 @@ def get_reclamos():
         return jsonify({'ok': True, 'reclamos': reclamos})
 
     except Exception as e:
-        print(f"[ERROR] {e}")
+        current_app.logger.error(f"[ERROR] {e}")
         return jsonify({'ok': False, 'error': 'Error al obtener reclamos'}), 500
     finally:
         if conn:
@@ -133,7 +133,7 @@ def crear_reclamo():
         return jsonify({'ok': True, 'reclamo_id': new_id, 'mensaje': 'Reclamo registrado'})
 
     except Exception as e:
-        print(f"[ERROR] {e}")
+        current_app.logger.error(f"[ERROR] {e}")
         return jsonify({'ok': False, 'error': 'Error al crear reclamo'}), 500
     finally:
         if conn:
@@ -206,7 +206,7 @@ def get_reclamo_detalle(reclamo_id):
         return jsonify({'ok': True, 'reclamo': reclamo, 'mensajes': mensajes})
 
     except Exception as e:
-        print(f"[ERROR] {e}")
+        current_app.logger.error(f"[ERROR] {e}")
         return jsonify({'ok': False, 'error': 'Error al obtener detalle'}), 500
     finally:
         if conn:
@@ -247,8 +247,8 @@ def marcar_leidos(reclamo_id):
 
         return jsonify({'ok': True})
     except Exception as e:
-        print(f"[ERROR] {e}")
-        return jsonify({'ok': False, 'error': str(e)}), 500
+        current_app.logger.error(f"[ERROR] {e}")
+        return jsonify({'ok': False, 'error': 'Error interno del servidor'}), 500
     finally:
         if conn:
             conn.close()
@@ -273,7 +273,7 @@ def enviar_mensaje(reclamo_id):
         return jsonify({'ok': True, 'mensaje': 'Mensaje enviado'})
 
     except Exception as e:
-        print(f"[ERROR] {e}")
+        current_app.logger.error(f"[ERROR] {e}")
         return jsonify({'ok': False, 'error': 'Error al enviar mensaje'}), 500
     finally:
         if conn:
