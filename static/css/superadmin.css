@@ -1903,10 +1903,117 @@
     to { transform: rotate(360deg); }
 }
 
+/* ========================================
+   Hamburguesa y Menú Móvil (Admin / SuperAdmin)
+   ======================================== */
+
+.header-hamburger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    padding: 0;
+    transition: var(--transition);
+    flex-shrink: 0;
+    /* Ocupa el espacio que queda entre el logo y el user-btn */
+    margin-left: auto;
+    margin-right: 0.75rem;
+}
+
+.header-hamburger-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.header-hamburger-btn .hamburger-line {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+.header-hamburger-btn.open .hamburger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.header-hamburger-btn.open .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.header-hamburger-btn.open .hamburger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Panel de menú móvil */
+.header-mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: #001E61;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 0;
+    position: sticky;
+    top: 65px;
+    z-index: 99;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.header-mobile-nav.open {
+    display: flex;
+}
+
+.header-mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.header-mobile-nav-link:hover,
+.header-mobile-nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.header-mobile-nav-link .nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.header-mobile-nav-link-danger {
+    color: rgba(241, 18, 18, 0.85);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 0.25rem;
+    padding-top: 1rem;
+}
+
+.header-mobile-nav-link-danger:hover {
+    background: rgba(241, 18, 18, 0.1);
+    color: var(--error);
+}
+
 /* Mobile navigation */
 @media (max-width: 992px) {
     .header-nav {
         display: none;
+    }
+
+    .header-hamburger-btn {
+        display: flex;
     }
 
     .header-container {

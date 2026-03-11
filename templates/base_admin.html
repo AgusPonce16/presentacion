@@ -33,6 +33,13 @@
                 </a>
             </nav>
 
+            <!-- Hamburguesa: visible solo en mobile -->
+            <button class="header-hamburger-btn" id="headerHamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
             <div class="header-user">
                 <div class="nav-dropdown">
                     <button class="user-btn">
@@ -69,6 +76,30 @@
         </div>
     </footer>
     <script>document.querySelectorAll('.footer-year').forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+</div>
+
+<!-- Menú móvil (admin) -->
+<div class="header-mobile-nav" id="headerMobileNav">
+    <a href="{{ url_for('views.admin_page', page='lista-reclamos') }}" class="header-mobile-nav-link {{ 'active' if active_page in ['lista-reclamos', 'detalle-reclamo'] else '' }}">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        Reclamos
+    </a>
+    <a href="{{ url_for('views.admin_page', page='proveedores') }}" class="header-mobile-nav-link {{ 'active' if active_page == 'proveedores' else '' }}">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+        Proveedores
+    </a>
+    <a href="#" class="header-mobile-nav-link header-mobile-nav-link-danger" onclick="cerrarSesion(); return false;">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+        Cerrar Sesión
+    </a>
 </div>
 
 {% block modals %}{% endblock %}

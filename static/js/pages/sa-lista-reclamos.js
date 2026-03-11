@@ -231,11 +231,10 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             function renderTable(reclamos) {
-                if (!reclamos || !reclamos.length) { tbody.innerHTML = '<tr><td colspan="15" class="text-center text-muted">No se encontraron reclamos</td></tr>'; return; }
+                if (!reclamos || !reclamos.length) { tbody.innerHTML = '<tr><td colspan="14" class="text-center text-muted">No se encontraron reclamos</td></tr>'; return; }
                 tbody.innerHTML = reclamos.map(function(r) {
                     var est = getEstadoInfo(r.pro_estado);
                     var desc = [r.rubro_nombre, r.sector_nombre, r.item_nombre].filter(Boolean).join(' / ');
-                    var cert = r.pro_certi ? '<span class="cert-badge cert-si" title="Certificado">✓</span>' : '<span class="cert-badge cert-no" title="No certificado">✗</span>';
                     var msgB = r.mensajes_no_leidos > 0 ? '<span class="badge badge-mensajes badge-unread">' + r.mensajes_no_leidos + '/' + r.total_mensajes + '</span>' : '<span class="badge badge-mensajes">' + (r.total_mensajes || 0) + '</span>';
                     var infB = r.total_archivos > 0 ? '<span class="badge badge-informes has-informes">' + r.total_archivos + '</span>' : '<span class="badge badge-informes">0</span>';
                     return '<tr><td><a href="/superadmin/detalle-reclamo?id=' + r.pro_id + '" class="link-reclamo">#' + r.pro_id + '</a></td>' +
@@ -246,7 +245,6 @@ document.addEventListener('DOMContentLoaded', function() {
                         '<td><span class="status-badge ' + est.c + '">' + est.t + '</span></td>' +
                         '<td>' + getGrupoNombre(r) + '</td>' +
                         '<td>' + getNombreACargo(r) + '</td>' +
-                        '<td style="text-align:center;">' + cert + '</td>' +
                         '<td class="td-actions"><button class="btn-icon btn-delete" data-id="' + r.pro_id + '" title="Eliminar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button></td></tr>';
                 }).join('');
                 tbody.querySelectorAll('.btn-delete').forEach(function(btn) {
