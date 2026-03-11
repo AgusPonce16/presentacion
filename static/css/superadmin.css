@@ -2028,14 +2028,14 @@
     }
 }
 
-/* Small screens */
+/* Small screens (≤576px) */
 @media (max-width: 576px) {
     .main-content {
         padding: 1rem 0;
     }
 
     .container {
-        padding: 0 1rem;
+        padding: 0 0.875rem;
     }
 
     .page-header {
@@ -2049,13 +2049,26 @@
     }
 
     .filters-card {
-        padding: 1rem;
+        padding: 0.875rem;
     }
 
+    /* Filtros: apilar en columna en mobile */
     .filters-row {
         flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .filter-group {
+        flex-direction: column;
         align-items: flex-start;
-        gap: 1rem;
+        width: 100%;
+    }
+
+    /* Selects e inputs de filtros ocupan todo el ancho */
+    .filter-group .form-select,
+    .filter-group .form-input {
+        width: 100%;
     }
 
     .filter-search {
@@ -2081,6 +2094,52 @@
 
     .medio-registro .form-select {
         width: 100%;
+    }
+
+    /* Stats cards en 1 columna */
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   Mejoras responsive adicionales
+   ======================================== */
+
+/* Tablas: garantizar scroll horizontal en mobile */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Botones de acción: tamaño mínimo tocable 44px en mobile */
+@media (max-width: 768px) {
+    .btn {
+        min-height: 44px;
+    }
+
+    .btn-sm {
+        min-height: 36px;
+    }
+
+    /* btn-icon (32×32 en desktop) se agranda para ser tocable */
+    .btn-icon {
+        width: 40px;
+        height: 40px;
+        min-height: 40px;
+    }
+
+    /* Table footer: apilar paginación en mobile */
+    .table-footer {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    /* Container: padding reducido */
+    .container {
+        padding: 0 1rem;
     }
 }
 

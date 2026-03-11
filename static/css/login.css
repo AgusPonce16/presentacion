@@ -1,3 +1,21 @@
+/* Variables locales para la página de login.
+   styles.css no se carga en base_auth.html, por lo que --white y otras
+   variables globales deben definirse aquí para que los componentes funcionen. */
+:root {
+    --white: #ffffff;
+    --primary-dark: #001E61;
+    --primary: #004BEE;
+    --primary-light: #93D3B8;
+    --success: #06AB70;
+    --error: #F11212;
+    --text-primary: #222222;
+    --text-secondary: #414141;
+    --text-muted: #8B8B8B;
+    --border: #D2D2D2;
+    --background: #F5F9FF;
+    /* Los valores de plaza se sobreescriben desde base_auth.html via <style> */
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -748,12 +766,54 @@ body {
 /* Responsive */
 @media (max-width: 640px) {
     body { padding: 1rem; }
-    .login-card { padding: 2rem 1.5rem; border-radius: 20px; }
+
+    .login-card {
+        padding: 1.75rem 1.25rem;
+        border-radius: 16px;
+        /* Garantizar fondo blanco sólido en mobile — var(--white) puede
+           no estar definida si styles.css no se carga en el contexto auth */
+        background: #ffffff;
+    }
+
     .logo { width: 70px; }
-    .welcome-title { font-size: 1.6rem; }
+    .welcome-title { font-size: 1.5rem; }
+    .welcome-subtitle { font-size: 0.9rem; }
     .form-options { flex-direction: column; align-items: flex-start; }
-    .modal-content { padding: 2rem 1.5rem; }
+    .modal-content { padding: 2rem 1.25rem; }
     .toast { left: 1rem; right: 1rem; bottom: 1rem; }
+
+    /* En mobile el badge de plaza puede quedar muy grande */
+    .location-badge {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.75rem;
+    }
+
+    /* Asegurar que el form-input sea lo suficientemente alto para mobile */
+    .form-input {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+
+    /* Submit btn tocable en mobile */
+    .submit-btn {
+        padding: 1.1rem;
+        min-height: 52px;
+    }
+}
+
+@media (max-width: 400px) {
+    .login-wrapper {
+        max-width: 100%;
+    }
+
+    .login-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .info-box {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
 }
 
 *:focus-visible {

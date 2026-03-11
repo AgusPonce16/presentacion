@@ -1505,8 +1505,16 @@ body {
         height: 36px;
     }
 
+    /* Badge "Sistema Post Entrega" se oculta en pantallas muy pequeñas
+       para no comprimir el logo */
+    .navbar-badge {
+        display: none;
+    }
+
     .btn {
         padding: 0.75rem 1.25rem;
+        /* Tamaño mínimo tocable en mobile: 44px */
+        min-height: 44px;
     }
 
     .toast-container {
@@ -1517,6 +1525,62 @@ body {
 
     .toast {
         min-width: auto;
+    }
+
+    /* Stats/cards en 1 columna en pantallas muy chicas */
+    .stats-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   Mejoras responsive adicionales (mobile-first)
+   ======================================== */
+
+/* Tablas: garantizar scroll horizontal en mobile */
+.table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Botones de acción: tamaño mínimo tocable 44px */
+.btn {
+    min-height: 44px;
+}
+
+.btn-sm {
+    min-height: 36px;
+}
+
+@media (max-width: 768px) {
+    /* Padding del container reducido en mobile */
+    .main-content {
+        padding: 1rem;
+    }
+
+    /* Botones de acción siempre tocables */
+    .btn {
+        min-height: 44px;
+    }
+
+    /* Tablas: asegurar que el scroll horizontal funcione en mobile */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -0.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Upload preview: 2 columnas en mobile pequeño */
+    .upload-preview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Photo gallery: 2 columnas */
+    .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 

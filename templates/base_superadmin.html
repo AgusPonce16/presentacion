@@ -186,28 +186,11 @@
 
 {% block modals %}{% endblock %}
 
-<!-- Chatbot Widget -->
-<button id="chatbotFab" class="chatbot-fab" title="Ayuda del sistema">?</button>
-<div id="chatbotPanel" class="chatbot-panel">
-    <div class="chatbot-header">
-        <span>Asistente PILAY</span>
-        <button id="chatbotClose" title="Cerrar">&#10005;</button>
-    </div>
-    <div class="chatbot-messages" id="chatbotMessages">
-        <div class="chatbot-bubble assistant">Hola, soy el asistente de PILAY. ¿En qué te puedo ayudar? Podes preguntarme sobre filtros, estadísticas, catálogos LRSI, edificios, grupos, usuarios o cualquier sección del panel.</div>
-    </div>
-    <div class="chatbot-input-row">
-        <input id="chatbotInput" type="text" placeholder="Ej: ¿Cómo agrego un nuevo item al catálogo?">
-        <button id="chatbotSend" title="Enviar">&#10148;</button>
-    </div>
-</div>
 {% endblock %}
 
 {% block scripts %}
 {% block cdn_scripts %}{% endblock %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 <script src="{{ url_for('static', filename='js/superadmin.js') }}"></script>
 {% block page_scripts %}{% endblock %}
-<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
 {% endblock %}
