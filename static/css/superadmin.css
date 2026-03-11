@@ -1960,9 +1960,11 @@
     background: #001E61;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding: 0.5rem 0;
-    position: sticky;
+    position: fixed;
     top: 65px;
-    z-index: 99;
+    left: 0;
+    right: 0;
+    z-index: 999;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
@@ -2012,8 +2014,13 @@
         display: none;
     }
 
+    .header-user {
+        display: none;
+    }
+
     .header-hamburger-btn {
         display: flex;
+        margin-left: auto;
     }
 
     .header-container {
