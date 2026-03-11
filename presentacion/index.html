@@ -21,8 +21,9 @@
         <li><a href="#comparacion">Comparación</a></li>
         <li><a href="#antesdespues">Antes y Después</a></li>
         <li><a href="#funcionalidades">Funcionalidades</a></li>
+        <li><a href="#abms">Gestión</a></li>
         <li><a href="#plazas">Plazas</a></li>
-        <li><a href="#metricas">Métricas</a></li>
+        <li><a href="#roles">Roles</a></li>
       </ul>
     </nav>
   </header>
@@ -571,39 +572,49 @@
       <div class="features-grid">
 
         <div class="feature-card fade-in">
-          <div class="feature-icon">📊</div>
-          <h3>Carga masiva Excel</h3>
-          <p>Alta de múltiples usuarios desde una planilla Excel. Previsualización con columnas validadas antes de confirmar la importación.</p>
+          <div class="feature-icon">🏙️</div>
+          <h3>Multi-plaza unificada</h3>
+          <p>Una sola plataforma para las 4 ciudades. Cada plaza tiene su propia base de datos — los datos nunca se mezclan entre ciudades.</p>
         </div>
         <div class="feature-card fade-in">
-          <div class="feature-icon">🗂️</div>
-          <h3>Catálogo LRSI gestionable</h3>
-          <p><Canvas></Canvas>ombinaciones Lugar → Rubro → Sector → Item cargadas desde una tabla de combos. El Super Admin puede agregar o asociar entradas sin modificar código.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">🏢</div>
-          <h3>ABM de Edificios con auditoría</h3>
-          <p>Gestión completa de edificios con registro de quién creó y quién modificó cada registro, con fecha y usuario exacto.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">👥</div>
-          <h3>Grupos de administración</h3>
-          <p>Los administradores se agrupan por proyecto. Cada admin ve solo los reclamos de su grupo. El Super Admin ve todo.</p>
+          <div class="feature-icon">💬</div>
+          <h3>Chat integrado en cada reclamo</h3>
+          <p>Comunicación directa entre el propietario y la administración dentro del reclamo. Con historial, marcado de leídos y conteo de mensajes nuevos.</p>
         </div>
         <div class="feature-card fade-in">
           <div class="feature-icon">📎</div>
           <h3>Evidencias adjuntas</h3>
-          <p>Fotos y documentos vinculados directamente al reclamo en la tabla archivos. Descargables desde el detalle, con gestión de eliminación.</p>
+          <p>Fotos y documentos vinculados al reclamo. Con previsualización al subir, límite validado y descarga desde el detalle.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">📊</div>
+          <h3>Carga masiva Excel</h3>
+          <p>Alta de múltiples usuarios desde una planilla. El sistema lee cada fila, identifica el usuario por nombre de columna y previsualiza los datos antes de confirmar.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🗂️</div>
+          <h3>Catálogo LRSI gestionable</h3>
+          <p>194 combinaciones Lugar → Rubro → Sector → Item administrables desde el panel. Se pueden agregar nuevas o asociar existentes sin tocar código.</p>
         </div>
         <div class="feature-card fade-in">
           <div class="feature-icon">🗑️</div>
           <h3>Papelera con trazabilidad</h3>
-          <p>Los reclamos eliminados van a papelera con motivo y usuario. Se pueden restaurar. El historial de eliminaciones es auditable.</p>
+          <p>Los reclamos eliminados van a papelera con motivo y usuario que los eliminó. Se pueden restaurar en cualquier momento.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">📈</div>
+          <h3>Dashboard estadístico real</h3>
+          <p>Gráficos con datos reales por estado, prioridad, rubro y evolución histórica. Filtros por plaza, edificio y año.</p>
         </div>
         <div class="feature-card fade-in">
           <div class="feature-icon">📱</div>
-          <h3>Diseño completo</h3>
-          <p>Menu adaptable, tablas con scroll horizontal. El sistema funciona en celular sin romper el diseño.</p>
+          <h3>Diseño responsive completo</h3>
+          <p>Menú hamburguesa, tablas con scroll horizontal, layout adaptable. El sistema funciona en celular sin romper el diseño.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🔐</div>
+          <h3>Seguridad y auditoría</h3>
+          <p>Rate limiting en el login, conexiones en pool por plaza, y registro de quién creó o modificó cada usuario, edificio y combinación de catálogo.</p>
         </div>
       </div>
     </div>
@@ -647,16 +658,72 @@
 
 
   <!-- ============================================================
+       ABMs — GESTIÓN COMPLETA
+       ============================================================ -->
+  <section id="abms">
+    <div class="section-inner">
+      <p class="section-label fade-in">Lo que el Super Admin administra</p>
+      <h2 class="section-title fade-in">Gestión completa del sistema</h2>
+      <p class="section-subtitle fade-in">
+        Todas las entidades del sistema tienen su panel de administración propio —
+        sin necesidad de tocar la base de datos directamente.
+      </p>
+
+      <div class="features-grid">
+
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🏢</div>
+          <h3>ABM Edificios</h3>
+          <p>Crear y editar edificios con nombre, domicilio, localidad y fecha de entrega. Cada cambio registra quién lo hizo y cuándo — auditoría completa.</p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-icon">👥</div>
+          <h3>ABM Grupos de administración</h3>
+          <p>Crear, renombrar y eliminar grupos. Un grupo agrupa administradores por proyecto o edificio. No se puede eliminar si tiene admins asignados.</p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-icon">👤</div>
+          <h3>ABM Usuarios</h3>
+          <p>Alta individual con campos condicionales según el rol (Admin requiere grupo, Propietario requiere edificio). O carga masiva desde Excel — el sistema identifica cada usuario por nombre de columna y previsualiza antes de confirmar.</p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🗂️</div>
+          <h3>ABM Catálogos LRSI</h3>
+          <p>Gestión de las 4 tablas del catálogo: Lugar, Rubro, Sector e Item. Se pueden crear entidades nuevas o asociar existentes a nuevas combinaciones — 194 combinaciones válidas cargadas.</p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🔧</div>
+          <h3>ABM Proveedores <small style="font-weight:400;color:#64748b">(también el Admin)</small></h3>
+          <p>Categorías de proveedores y empresas con datos de contacto. Los administradores también pueden gestionar el listado de proveedores de su plaza.</p>
+        </div>
+
+        <div class="feature-card fade-in">
+          <div class="feature-icon">📋</div>
+          <h3>Gestión de Reclamos <small style="font-weight:400;color:#64748b">(Admin + SA)</small></h3>
+          <p>Cambiar estado, prioridad, garantía, derivar a grupo, certificar, asignar proveedores y enviar a papelera. El Admin actúa sobre los reclamos de su grupo; el SA sobre todos.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
        ROLES
        ============================================================ -->
   <section id="roles">
     <div class="section-inner">
       <p class="section-label fade-in">Control de acceso</p>
-      <h2 class="section-title fade-in">Tres niveles de acceso</h2>
+      <h2 class="section-title fade-in">Cuatro niveles de acceso</h2>
       <p class="section-subtitle fade-in">
-        Cada usuario ve y puede hacer exactamente lo que le corresponde, sin acceder a información de otras plazas o niveles.
+        Cada usuario ve y puede hacer exactamente lo que le corresponde. Ningún rol accede a funciones de otro nivel.
       </p>
       <div class="roles-grid">
+
         <div class="role-card fade-in">
           <div class="role-icon-wrap">👤</div>
           <h3>Propietario</h3>
@@ -666,79 +733,47 @@
             <li>Crea nuevos reclamos con fotos</li>
             <li>Chatea con administración</li>
             <li>Actualiza sus datos de contacto</li>
+            <li>No puede ver Espacios Comunes</li>
           </ul>
         </div>
+
+        <div class="role-card fade-in" style="border-top-color: var(--santa-fe);">
+          <div class="role-icon-wrap">🏗️</div>
+          <h3>Encargado</h3>
+          <p class="role-level">Nivel 4 — Encargado de edificio</p>
+          <ul>
+            <li>Igual que Propietario</li>
+            <li>Puede ver y reclamar en Espacios Comunes</li>
+            <li>Útil para encargados de edificio o consorcios</li>
+          </ul>
+        </div>
+
         <div class="role-card role-card--admin fade-in">
           <div class="role-icon-wrap">🛠️</div>
           <h3>Administrador</h3>
           <p class="role-level">Nivel 2 — Admin</p>
           <ul>
             <li>Gestiona reclamos de su grupo</li>
-            <li>Asigna proveedores a trabajos</li>
             <li>Cambia estado, prioridad y garantía</li>
-            <li>Exporta listados a Excel</li>
+            <li>Asigna y gestiona proveedores</li>
+            <li>Exporta reclamos a Excel</li>
+            <li>Accede a papelera de su grupo</li>
           </ul>
         </div>
+
         <div class="role-card role-card--superadmin fade-in">
           <div class="role-icon-wrap">⚙️</div>
           <h3>Super Admin</h3>
           <p class="role-level">Nivel 1 — Super Admin</p>
           <ul>
-            <li>Control total de todas las plazas</li>
-            <li>Gestiona catálogos LRSI</li>
+            <li>Todo lo del Admin, en todas las plazas</li>
             <li>ABM de edificios, grupos y usuarios</li>
+            <li>Gestiona catálogos LRSI</li>
             <li>Carga masiva por Excel</li>
             <li>Dashboard de estadísticas</li>
           </ul>
         </div>
-      </div>
-    </div>
-  </section>
 
-
-  <!-- ============================================================
-       MÉTRICAS
-       ============================================================ -->
-  <section id="metricas">
-    <div class="section-inner">
-      <p class="section-label fade-in">En números</p>
-      <h2 class="section-title fade-in">El sistema en cifras</h2>
-      <p class="section-subtitle fade-in">
-        Números que reflejan el alcance y solidez técnica de la plataforma construida.
-      </p>
-      <div class="metrics-grid">
-        <div class="metric-card fade-in">
-          <div class="metric-number">4</div>
-          <div class="metric-label">plazas soportadas</div>
-        </div>
-        <div class="metric-card fade-in">
-          <div class="metric-number">3</div>
-          <div class="metric-label">niveles de acceso</div>
-        </div>
-        <div class="metric-card fade-in">
-          <div class="metric-number">194</div>
-          <div class="metric-label">combinaciones LRSI</div>
-        </div>
-        <div class="metric-card fade-in">
-          <div class="metric-number">18</div>
-          <div class="metric-label">páginas web</div>
-        </div>
-        <div class="metric-card fade-in">
-          <div class="metric-number">11</div>
-          <div class="metric-label">módulos API</div>
-        </div>
-        <div class="metric-card fade-in">
-          <div class="metric-number"><span>+</span>3.000</div>
-          <div class="metric-label">líneas de JS organizado</div>
-        </div>
-        <div class="metric-card fade-in">
-          <div class="metric-number">0</div>
-          <div class="metric-label">alerts del browser</div>
-        </div>
-        <div class="metric-card fade-in">
-          <div class="metric-number">1</div>
-          <div class="metric-label">base de datos por plaza</div>
-        </div>
       </div>
     </div>
   </section>

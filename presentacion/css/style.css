@@ -373,7 +373,7 @@ section { padding: 5rem 2rem; }
    ROLES
    ===================================================== */
 #roles { background: var(--bg-light); }
-.roles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+.roles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; }
 .role-card {
   background: var(--white); border-radius: var(--radius-lg); padding: 2rem 1.5rem;
   box-shadow: var(--shadow); border-top: 4px solid var(--navy); transition: transform var(--transition);
