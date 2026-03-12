@@ -391,9 +391,9 @@
             // Add X
             state.marks[rowNum] = { estado: 'x', obs: '' };
             wrap.classList.add('is-x');
-            // Focus obs input
+            // Focus obs input (solo cuando no está activo el modo voz)
             const obsInput = wrap.querySelector('.chk-obs-input');
-            if (obsInput) setTimeout(() => obsInput.focus(), 50);
+            if (obsInput && !state.voiceActive) setTimeout(() => obsInput.focus(), 50);
         }
 
         updateProgress();

@@ -28,7 +28,11 @@ def listar_usuarios():
                        NULLIF(DATE_FORMAT(a.adm_fecha_entrega, '%%Y-%%m-%%d'), '0000-00-00') as adm_fecha_entrega,
                        a.adm_level_id, a.adm_grupo, a.adm_id_edificio,
                        al.level_nombre, e.edi_nombre,
-                       COALESCE(rc.reclamos_activos, 0) as reclamos_activos
+                       COALESCE(rc.reclamos_activos, 0) as reclamos_activos,
+                       COALESCE(
+                           (SELECT g.grupo_nombre FROM grupo g WHERE g.grupo_id = a.adm_grupo LIMIT 1),
+                           NULLIF(a.adm_grupo, '')
+                       ) as grupo_nombre
                 FROM admin a
                 LEFT JOIN adm_level al ON a.adm_level_id = al.level_id
                 LEFT JOIN edificio e ON a.adm_id_edificio = e.edi_id

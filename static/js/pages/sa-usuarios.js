@@ -136,14 +136,13 @@ let parsedData = [];
                 return;
             }
             tbody.innerHTML = usuarios.map(function(u) {
-                var rol = (u.level_nombre || 'User').toLowerCase();
-                var rolClass = rol === 'superadmin' ? 'role-superadmin' : rol === 'admin' ? 'role-admin' : 'role-user';
                 var passId = 'pass_' + u.adm_id;
                 var fechaRaw = u.adm_fecha_entrega ? u.adm_fecha_entrega.toString() : '';
                 var fecha = (fechaRaw && fechaRaw.substring(0, 10) !== '0000-00-00' && fechaRaw.substring(0, 10) !== '0001-01-01')
                     ? fechaRaw.split('T')[0] : '-';
+                var grupoNombre = u.grupo_nombre || '-';
                 return '<tr>' +
-                    '<td><span class="role-badge ' + rolClass + '">' + escapeHtml(u.level_nombre || 'User') + '</span></td>' +
+                    '<td>' + escapeHtml(grupoNombre) + '</td>' +
                     '<td><strong>' + escapeHtml(u.adm_user || '') + '</strong></td>' +
                     '<td>' + escapeHtml(((u.adm_nombre || '') + ' ' + (u.adm_apellido || '')).trim()) + '</td>' +
                     '<td>' + escapeHtml(u.adm_dni || '-') + '</td>' +
@@ -291,7 +290,11 @@ let parsedData = [];
 
         function handleFileSelect(file) {
             const edificioId = document.getElementById('bulkEdificio').value;
-            if (!edificioId) { excelFile.value = ''; return; }
+            if (!edificioId) {
+                showToast('Seleccioná un edificio antes de subir el Excel', 'warning');
+                excelFile.value = '';
+                return;
+            }
 
             const reader = new FileReader();
             reader.onload = function(e) {

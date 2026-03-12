@@ -637,6 +637,18 @@
             .catch(() => showToast('Error de conexión', 'error'));
         }
 
+        // ── Panel de ayuda "¿Cómo funciona esta pantalla?" ─────────────
+        function toggleHelp() {
+            var body  = document.getElementById('helpBody');
+            var arrow = document.getElementById('helpArrow');
+            var header = document.getElementById('helpHeader');
+            if (!body) return;
+            var isOpen = body.classList.contains('open');
+            body.classList.toggle('open', !isOpen);
+            if (arrow) arrow.classList.toggle('open', !isOpen);
+            if (header) header.classList.toggle('open', !isOpen);
+        }
+
         // Permitir Enter en el input de nombre
         document.addEventListener('DOMContentLoaded', function() {
             const nameInput = document.getElementById('nameInput');

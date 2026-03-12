@@ -304,7 +304,7 @@
 ══════════════════════════════════════════════════════════════════════ */
 
 .rel-checklist-dark {
-    background: #0c0e1a;
+    background: #0f1120;
     padding: 0;
     flex-direction: column;
     position: relative;
@@ -473,21 +473,23 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.6rem 0.75rem;
-    border-radius: 12px;
+    padding: 0.7rem 0.85rem;
+    border-radius: 14px;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
     border: 1.5px solid transparent;
     background: rgba(255,255,255,0.03);
 }
 
 .chk-section-pill:hover {
-    background: rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.08);
+    transform: translateX(2px);
 }
 
 .chk-section-pill.active {
     border-color: var(--sec-color, #0048EE);
-    background: rgba(var(--sec-color-rgb, 0,72,238), 0.12);
+    background: rgba(var(--sec-color-rgb, 0,72,238), 0.15);
+    box-shadow: inset 0 0 0 1px rgba(var(--sec-color-rgb, 0,72,238), 0.08);
 }
 
 .sec-pill-dot {
@@ -599,39 +601,43 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.6rem 0.5rem 0.35rem;
-    margin-top: 0.75rem;
-    font-size: 0.7rem;
+    padding: 0.75rem 0.75rem 0.4rem;
+    margin-top: 1rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #475569;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    letter-spacing: 0.1em;
+    color: #64748b;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
 }
 
 .chk-rubro-header:first-child { margin-top: 0; }
 
 /* ── Item row ────────────────────────────────────────────────────────── */
 .chk-item-wrap {
-    margin-bottom: 3px;
-    border-radius: 12px;
+    margin-bottom: 4px;
+    border-radius: 14px;
     overflow: hidden;
-    transition: box-shadow 0.2s;
+    transition: box-shadow 0.2s, transform 0.15s;
 }
 
+.chk-item-wrap:hover { transform: translateX(2px); }
+
 .chk-item-wrap.is-x {
-    box-shadow: 0 0 0 1.5px rgba(239,68,68,0.45), 0 2px 12px rgba(239,68,68,0.1);
+    box-shadow: 0 0 0 1.5px rgba(239,68,68,0.5), 0 4px 16px rgba(239,68,68,0.12);
 }
 
 .chk-item-row {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.55rem 0.85rem;
-    background: rgba(255,255,255,0.035);
+    gap: 0.85rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.04);
     transition: background 0.15s;
     border-left: 3px solid transparent;
 }
+
+.chk-item-row:hover { background: rgba(255,255,255,0.065); }
 
 .chk-item-wrap.is-x .chk-item-row {
     background: rgba(239,68,68,0.1);
@@ -639,7 +645,7 @@
 }
 
 .chk-item-wrap.voice-current .chk-item-row {
-    background: rgba(255, 168, 0, 0.1);
+    background: rgba(255, 168, 0, 0.12);
     border-left-color: #FFA800;
 }
 
@@ -649,14 +655,15 @@
 }
 
 .chk-item-text {
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     color: #94a3b8;
-    line-height: 1.35;
+    line-height: 1.4;
 }
 
 .chk-item-inconveniente {
     font-weight: 600;
     color: #cbd5e1;
+    font-size: 0.875rem;
 }
 
 .chk-item-wrap.is-x .chk-item-text { color: #fca5a5; }
@@ -665,13 +672,13 @@
 /* X toggle button */
 .chk-item-x-btn {
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    border: 1.5px solid rgba(255,255,255,0.12);
-    background: rgba(255,255,255,0.05);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.06);
     color: #64748b;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
     display: flex;
@@ -681,10 +688,10 @@
 }
 
 .chk-item-x-btn:hover {
-    border-color: rgba(239,68,68,0.5);
-    background: rgba(239,68,68,0.12);
+    border-color: rgba(239,68,68,0.6);
+    background: rgba(239,68,68,0.18);
     color: #fca5a5;
-    transform: scale(1.1);
+    transform: scale(1.12);
 }
 
 .chk-item-wrap.is-x .chk-item-x-btn {
@@ -692,21 +699,23 @@
     background: #ef4444;
     color: white;
     transform: scale(1);
+    box-shadow: 0 2px 8px rgba(239,68,68,0.4);
 }
 
 /* ── Observation row ─────────────────────────────────────────────────── */
 .chk-item-obs-row {
-    background: rgba(239,68,68,0.07);
-    padding: 0.4rem 0.85rem 0.55rem;
+    background: rgba(239,68,68,0.08);
+    border-top: 1px solid rgba(239,68,68,0.15);
+    padding: 0.5rem 1rem 0.65rem;
     display: none;
-    gap: 0.5rem;
+    gap: 0.6rem;
     align-items: center;
     animation: obsSlideIn 0.2s ease;
 }
 
 @keyframes obsSlideIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .chk-item-wrap.is-x .chk-item-obs-row {
@@ -715,38 +724,46 @@
 
 .chk-obs-input {
     flex: 1;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(239,68,68,0.3);
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(239,68,68,0.3);
     border-radius: 10px;
     color: #e2e8f0;
-    font-size: 0.8rem;
-    padding: 0.35rem 0.65rem;
+    font-size: 0.825rem;
+    padding: 0.4rem 0.75rem;
     outline: none;
-    transition: border-color 0.15s;
+    transition: border-color 0.15s, background 0.15s;
 }
 
-.chk-obs-input::placeholder { color: #475569; }
-.chk-obs-input:focus { border-color: rgba(239,68,68,0.6); }
+.chk-obs-input::placeholder { color: #4b5563; }
+.chk-obs-input:focus {
+    border-color: rgba(239,68,68,0.65);
+    background: rgba(255,255,255,0.1);
+}
 
 .chk-obs-mic {
     background: rgba(255, 168, 0, 0.15);
-    border: 1px solid rgba(255, 168, 0, 0.35);
-    border-radius: 8px;
+    border: 1.5px solid rgba(255, 168, 0, 0.35);
+    border-radius: 10px;
     color: #FFA800;
     cursor: pointer;
-    padding: 0.3rem 0.5rem;
-    font-size: 0.75rem;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 600;
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
     white-space: nowrap;
     transition: all 0.15s;
 }
 
-.chk-obs-mic:hover { background: rgba(255, 168, 0, 0.3); color: white; }
+.chk-obs-mic:hover {
+    background: rgba(255, 168, 0, 0.28);
+    border-color: rgba(255, 168, 0, 0.65);
+    color: white;
+}
 
 .chk-obs-mic.listening {
-    background: rgba(255, 168, 0, 0.4);
+    background: rgba(255, 168, 0, 0.35);
     border-color: #FFA800;
     color: white;
     animation: micPulse 0.8s ease-in-out infinite;

@@ -114,14 +114,17 @@ def get_admin_reclamos():
         if search:
             where.append("""(
                 CAST(p.pro_id AS CHAR) LIKE %s OR
-                p.pro_usuario LIKE %s OR
+                p.pro_usuario IN (
+                    SELECT CAST(adm_id AS CHAR) FROM admin
+                    WHERE adm_user LIKE %s OR adm_nombre LIKE %s OR adm_apellido LIKE %s
+                ) OR
                 e.edi_nombre LIKE %s OR
                 r.rubro_nombre LIKE %s OR
                 l.lugar_nombre LIKE %s OR
                 s.sector_nombre LIKE %s
             )""")
             sv = f"%{search}%"
-            params.extend([sv, sv, sv, sv, sv, sv])
+            params.extend([sv, sv, sv, sv, sv, sv, sv, sv])
 
         where_sql = " AND ".join(where)
 
