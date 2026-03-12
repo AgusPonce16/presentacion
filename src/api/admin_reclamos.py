@@ -114,10 +114,7 @@ def get_admin_reclamos():
         if search:
             where.append("""(
                 CAST(p.pro_id AS CHAR) LIKE %s OR
-                p.pro_usuario IN (
-                    SELECT CAST(adm_id AS CHAR) FROM admin
-                    WHERE adm_user LIKE %s OR adm_nombre LIKE %s OR adm_apellido LIKE %s
-                ) OR
+                usr.adm_user LIKE %s OR usr.adm_nombre LIKE %s OR usr.adm_apellido LIKE %s OR
                 e.edi_nombre LIKE %s OR
                 r.rubro_nombre LIKE %s OR
                 l.lugar_nombre LIKE %s OR
@@ -135,6 +132,7 @@ def get_admin_reclamos():
                 LEFT JOIN rubro r ON p.pro_rubro = r.rubro_id
                 LEFT JOIN lugar l ON p.pro_lugar = l.lugar_id
                 LEFT JOIN sector s ON p.pro_sector = s.sector_id
+                LEFT JOIN admin usr ON usr.adm_id = p.pro_usuario
                 WHERE {where_sql}
             """, params)
             total = cursor.fetchone()['total']
@@ -156,6 +154,7 @@ def get_admin_reclamos():
                 LEFT JOIN item i ON p.pro_item = i.item_id
                 LEFT JOIN edificio e ON p.pro_edificio = e.edi_id
                 LEFT JOIN grupo g ON p.pro_grupo_usuario = g.grupo_id
+                LEFT JOIN admin usr ON usr.adm_id = p.pro_usuario
                 WHERE {where_sql}
                 ORDER BY p.pro_id DESC
                 {'' if export else 'LIMIT %s OFFSET %s'}

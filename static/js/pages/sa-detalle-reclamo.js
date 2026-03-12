@@ -93,9 +93,6 @@
                             aCargoEl.parentElement.style.display = 'none';
                         }
                     }
-                    // Proveedores link
-                    var pl = document.querySelector('.proveedores-link-subtitle');
-                    if (pl) pl.textContent = 'Gestionar proveedores del reclamo #' + r.pro_id;
                     // Checklist del propietario
                     renderChecklist(r.adm_checklist);
                 }).catch(function(err) { console.error(err); });

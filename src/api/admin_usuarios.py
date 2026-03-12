@@ -25,7 +25,7 @@ def listar_usuarios():
             cursor.execute("""
                 SELECT a.adm_id, a.adm_user, a.adm_pass, a.adm_nombre, a.adm_apellido,
                        a.adm_dni, a.adm_tel, a.adm_email,
-                       NULLIF(DATE_FORMAT(a.adm_fecha_entrega, '%%Y-%%m-%%d'), '0000-00-00') as adm_fecha_entrega,
+                       NULLIF(DATE_FORMAT(a.adm_fecha_entrega, '%Y-%m-%d'), '0000-00-00') as adm_fecha_entrega,
                        a.adm_level_id, a.adm_grupo, a.adm_id_edificio,
                        al.level_nombre, e.edi_nombre,
                        COALESCE(rc.reclamos_activos, 0) as reclamos_activos,

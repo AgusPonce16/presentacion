@@ -41,13 +41,13 @@ let parsedData = [];
         // ── Carga y paginación ──────────────────────────────────
         function loadUsuariosTable() {
             document.getElementById('usuariosTableBody').innerHTML =
-                '<tr><td colspan="11" style="text-align:center;color:var(--text-muted);padding:2rem;">Cargando...</td></tr>';
+                '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:2rem;">Cargando...</td></tr>';
             fetch('/api/admin/usuarios')
                 .then(function(res) { return res.json(); })
                 .then(function(data) {
                     if (!data.ok || !data.usuarios) {
                         document.getElementById('usuariosTableBody').innerHTML =
-                            '<tr><td colspan="11" style="text-align:center;color:var(--text-muted);padding:2rem;">Sin usuarios registrados</td></tr>';
+                            '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:2rem;">Sin usuarios registrados</td></tr>';
                         return;
                     }
                     allUsuarios = data.usuarios;
@@ -60,7 +60,7 @@ let parsedData = [];
                 })
                 .catch(function() {
                     document.getElementById('usuariosTableBody').innerHTML =
-                        '<tr><td colspan="11" style="text-align:center;color:var(--text-muted);">Error al cargar usuarios</td></tr>';
+                        '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);">Error al cargar usuarios</td></tr>';
                 });
         }
 
@@ -132,7 +132,7 @@ let parsedData = [];
         function renderUsuariosTable(usuarios) {
             var tbody = document.getElementById('usuariosTableBody');
             if (!usuarios || usuarios.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--text-muted);padding:2rem;">Sin resultados</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:2rem;">Sin resultados</td></tr>';
                 return;
             }
             tbody.innerHTML = usuarios.map(function(u) {
@@ -156,7 +156,6 @@ let parsedData = [];
                             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>' +
                         '</button>' +
                     '</div></td>' +
-                    '<td style="text-align:center;">' + (u.reclamos_activos > 0 ? '<span class="badge badge-mensajes badge-unread">' + u.reclamos_activos + '</span>' : '<span class="text-muted">0</span>') + '</td>' +
                     '<td style="text-align:center;">' +
                         '<button class="btn-icon edit" onclick="openEditUsuario(' + u.adm_id + ')" title="Editar usuario">' +
                             '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>' +

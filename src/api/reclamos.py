@@ -153,6 +153,7 @@ def get_reclamo_detalle(reclamo_id):
                        a.adm_nombre as usu_nombre, a.adm_apellido as usu_apellido,
                        a.adm_tel as usu_tel, a.adm_email as usu_email, a.adm_dni as usu_dni,
                        NULLIF(DATE_FORMAT(a.adm_fecha_entrega, '%%Y-%%m-%%d'), '0000-00-00') as adm_fecha_entrega,
+                       a.adm_checklist,
                        tv.tv_nombre as tipo_vinculo_nombre,
                        g.grupo_nombre
                 FROM problema p
